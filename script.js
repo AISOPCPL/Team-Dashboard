@@ -26,10 +26,6 @@ const employeesData = [
       {
         title: 'Checklist Dashboard',
         url: 'https://datastudio.google.com/reporting/b30bad2f-4552-4c9f-8d9d-b8afd5056244/page/gcG5F'
-      },
-      {
-        title:'Enquiry Capture Updation',
-        url:'https://script.google.com/a/macros/avaniyshinterior.com/s/AKfycbwdjUBRyVtBtVVtalnSrv59XpQ56YvzaLy0fNKLjeBc-znfcz_sl7zh0931iDdge5Bnlg/exec'
       }
     ],
     projects: [
@@ -89,9 +85,9 @@ const employeesData = [
       }
     ],
     sheets: [
-            { name: 'Delegation Score PH', docId: '1JsKyve_bNF80c-D-jvLAmFGfDKE6xLzYBtiFep0UXlc', gid: '1184708924', selectedColumns: ['Name', 'Task', 'First Date', 'Revision 1','Revision 2', 'Total Revision','Status','Actual Completion Date'] },
+      { name: 'Delegation Score PH', docId: '1JsKyve_bNF80c-D-jvLAmFGfDKE6xLzYBtiFep0UXlc', gid: '1184708924', selectedColumns: ['Name', 'Task', 'First Date', 'Revision 1','Revision 2', 'Total Revision','Status','Actual Completion Date'] },
       { name: 'Checklist', docId: '1m_P5_eP9FvD9eaYvanmLlV833cscTvk2xJk_c39cbZw', gid: '2092959791', selectedColumns: ['Task', 'Doer', 'Planned', 'Actual', 'Status'] },
-            { name: 'Site Video Call', docId: '1SRpvwpmsFH4xMU9Ntj_oyu-jUjb0Ky0D9VRseh1hu9o', gid: '2092959791', selectedColumns: ['Name', 'Task', 'Planned', 'Actual', 'Status'] },
+      { name: 'Site Video Call', docId: '1SRpvwpmsFH4xMU9Ntj_oyu-jUjb0Ky0D9VRseh1hu9o', gid: '2092959791', selectedColumns: ['Name', 'Task', 'Planned', 'Actual', 'Status'] },
       { name: 'Enquiry Captured Sheet', docId: '1EM9IhC4KAjI51aZF0mc6_gGI3ZnQzLiGMRsVYBauitg', gid: '810897741', selectedColumns: ['AISPL - Project Head', 'Project Name','Client Name',  'Location', 'Quoted Amount','Stage'] },
       { name: 'Project Visit', formUrl:'https://forms.gle/ZRpDTA4KUkGnbwtX8', docId: '11TLkJxGV3EFz4ZdVqKpuX3O-8FV4TrlMIYjxyAZ0lqY', gid: '2045538987', selectedColumns: ['Date', 'Project Site Visitor', 'Project Name', 'Location', 'Visit Purpose', 'Observation'] },
       { name: 'Office Expenses', formUrl:'https://docs.google.com/forms/d/e/1FAIpQLSeFG1ZBY4mstlGPDpcNhUb9vi2WiJGBr3aG2cuTtYqPNXf4Nw/viewform?usp=header', docId: '1N2DF6vzSoJcIxwL2makablsGtDlMB-rxhcWT3_VLHBY', gid: '1016529559', selectedColumns: ['Date', 'Paid to', 'Amount', 'Reason', 'Categories','URD Purchase','Tax Invoice'] },
@@ -118,10 +114,6 @@ const employeesData = [
       {
         title: 'Designer Dashboard',
         url: 'https://script.google.com/a/macros/avaniyshinterior.com/s/AKfycbxh54vuyFmTtDvJwXY88cnHYDAaZptFX063acXGG-9LAT_r3_GUQu1oCZmeM4gMRpnNXA/exec'
-      },
-       {
-        title:'Enquiry Capture Updation',
-        url:'https://script.google.com/a/macros/avaniyshinterior.com/s/AKfycbwdjUBRyVtBtVVtalnSrv59XpQ56YvzaLy0fNKLjeBc-znfcz_sl7zh0931iDdge5Bnlg/exec'
       }
     ],
     projects: [
@@ -358,7 +350,7 @@ const employeesData = [
       }
     ],
     sheets: [
-       { name: 'Delegation Sheet Team', docId: '1680NhH8rKFTKeY3HSZGV_izgEi4QieHiirbcbRi7hTA', gid: '1184708924', selectedColumns: ['Name', 'Task', 'First Date', 'Revision 1','Revision 2', 'Total Revision','Status','Actual Completion Date'] },
+      { name: 'Delegation Sheet Team', docId: '1680NhH8rKFTKeY3HSZGV_izgEi4QieHiirbcbRi7hTA', gid: '1184708924', selectedColumns: ['Name', 'Task', 'First Date', 'Revision 1','Revision 2', 'Total Revision','Status','Actual Completion Date'] },
       { name: 'Checklist', docId: '1m_P5_eP9FvD9eaYvanmLlV833cscTvk2xJk_c39cbZw', gid: '2092959791', selectedColumns: ['Task', 'Doer', 'Planned', 'Actual', 'Status'] },
       { name: 'Daily Report', formUrl:'https://forms.gle/YUV27rV5kPXKyn799', docId: '1mrjfYpGMSMY-Em7Y4O4m9JZgfED0gdvbdPBD9qscgcM', gid: '799922129', selectedColumns: ['Date', 'Project Co-Ordinator','Project Name', 'Location', 'In - Time ', 'Out- Time', 'Have you done site visit?','Described Days Activities (Mentioned by Points) In Office','Described Days Activities (Mentioned by Points) In Site'] },
       { name: 'Project Visit', formUrl:'https://forms.gle/ZRpDTA4KUkGnbwtX8', docId: '11TLkJxGV3EFz4ZdVqKpuX3O-8FV4TrlMIYjxyAZ0lqY', gid: '2045538987', selectedColumns: ['Date', 'Project Site Visitor', 'Project Name', 'Location', 'Visit Purpose', 'Observation'] },
@@ -394,7 +386,7 @@ const employeesData = [
     ],
     sheets: [
       { name: 'Designer Work Schedule', docId: '1iPP_fqIffhzZJyqaPyinIRc0Zhlgtvn37m92LqONBoA', gid: '0', selectedColumns: ['Doer', 'Project', 'Description', 'Planned Start Date', 'Planned Finish Date','Status','Actual Completion Date'] },
-     { name: 'Delegation Sheet Team', docId: '1680NhH8rKFTKeY3HSZGV_izgEi4QieHiirbcbRi7hTA', gid: '1184708924', selectedColumns: ['Name', 'Task', 'First Date', 'Revision 1','Revision 2', 'Total Revision','Status','Actual Completion Date'] },
+      { name: 'Delegation Sheet Team', docId: '1680NhH8rKFTKeY3HSZGV_izgEi4QieHiirbcbRi7hTA', gid: '1184708924', selectedColumns: ['Name', 'Task', 'First Date', 'Revision 1','Revision 2', 'Total Revision','Status','Actual Completion Date'] },
       { name: 'Checklist', docId: '1m_P5_eP9FvD9eaYvanmLlV833cscTvk2xJk_c39cbZw', gid: '2092959791', selectedColumns: ['Task', 'Doer', 'Planned', 'Actual', 'Status'] },
       { name: 'Daily Report', formUrl:'https://docs.google.com/forms/d/e/1FAIpQLSf7y6FpZ4Ff4Ihi7Jq6SyqMXHEnvXkaWSQ24v6RPQCMcuqcGw/viewform', docId: '1mrjfYpGMSMY-Em7Y4O4m9JZgfED0gdvbdPBD9qscgcM', gid: '1518539535', selectedColumns: ['Date','Designer', 'Project', 'Location', 'In-Time', 'Out-time'] },
       { name: 'Daily Video Call', docId: '1SRpvwpmsFH4xMU9Ntj_oyu-jUjb0Ky0D9VRseh1hu9o', gid: '2092959791', selectedColumns: ['Name', 'Task', 'Planned', 'Actual', 'Status'] },
@@ -424,7 +416,7 @@ const employeesData = [
     ],
     sheets: [
       { name: 'Designer Work Schedule', docId: '1iPP_fqIffhzZJyqaPyinIRc0Zhlgtvn37m92LqONBoA', gid: '0', selectedColumns: ['Doer', 'Project', 'Description', 'Planned Start Date', 'Planned Finish Date','Status','Actual Completion Date'] },
-     { name: 'Delegation Sheet Team', docId: '1680NhH8rKFTKeY3HSZGV_izgEi4QieHiirbcbRi7hTA', gid: '1184708924', selectedColumns: ['Name', 'Task', 'First Date', 'Revision 1','Revision 2', 'Total Revision','Status','Actual Completion Date'] },
+      { name: 'Delegation Sheet Team', docId: '1680NhH8rKFTKeY3HSZGV_izgEi4QieHiirbcbRi7hTA', gid: '1184708924', selectedColumns: ['Name', 'Task', 'First Date', 'Revision 1','Revision 2', 'Total Revision','Status','Actual Completion Date'] },
       { name: 'Checklist', docId: '1m_P5_eP9FvD9eaYvanmLlV833cscTvk2xJk_c39cbZw', gid: '2092959791', selectedColumns: ['Task', 'Doer', 'Planned', 'Actual', 'Status'] },
       { name: 'Daily Report', formUrl:'https://docs.google.com/forms/d/e/1FAIpQLSf7y6FpZ4Ff4Ihi7Jq6SyqMXHEnvXkaWSQ24v6RPQCMcuqcGw/viewform', docId: '1mrjfYpGMSMY-Em7Y4O4m9JZgfED0gdvbdPBD9qscgcM', gid: '1518539535', selectedColumns: ['Date','Designer', 'Project', 'Location', 'In-Time', 'Out-time'] },
       { name: 'Daily Video Call', docId: '1SRpvwpmsFH4xMU9Ntj_oyu-jUjb0Ky0D9VRseh1hu9o', gid: '2092959791', selectedColumns: ['Name', 'Task', 'Planned', 'Actual', 'Status'] },
@@ -540,7 +532,6 @@ const employeesData = [
         selectedColumns: ['Task', 'Doer', 'Planned', 'Actual', 'Status'] 
       },
       { name: 'Office Expenses', formUrl:'https://docs.google.com/forms/d/e/1FAIpQLSeFG1ZBY4mstlGPDpcNhUb9vi2WiJGBr3aG2cuTtYqPNXf4Nw/viewform?usp=header', docId: '1N2DF6vzSoJcIxwL2makablsGtDlMB-rxhcWT3_VLHBY', gid: '1016529559', selectedColumns: ['Date', 'Paid to', 'Amount', 'Reason', 'Categories','URD Purchase'] },
-
       { name: 'Leave Application', formUrl:'https://docs.google.com/forms/d/e/1FAIpQLScVKjl4j1wPbzV4QFAK9TlP8xpOkrHYxej75WTdFzt-lkV4Dg/viewform', docId: '1mrjfYpGMSMY-Em7Y4O4m9JZgfED0gdvbdPBD9qscgcM', gid: '148992', selectedColumns: ['Employee Name', 'Leave Type', 'Reason/Purpose', 'Half Day', 'Start Date of Leave','End Date of Leave'] },
       { name: 'Extra Work Approval', formUrl:'https://docs.google.com/forms/d/e/1FAIpQLScYU-9h_f34xuHdSKpz5L3zTcu2VGWO9A5wqge_XL4KbW-3YA/viewform', docId: '1md6KnXHf-_70ndOwakmAD6ksWjd4xwglMJKBEMIzI8o', gid: '1681660272', selectedColumns: ['Employee Name','Extra Work Date', 'In Time', 'Out Time','Reason'] },
       { name: 'Compensate Off', formUrl:'https://docs.google.com/forms/d/e/1FAIpQLScc8kN-AbggkeAGHPIPaxMv4i8g5O9fs_tNKN39_SOXQ92e4w/viewform', docId: '14HlbjtN6USi61CfUJVAHZvfKA3jODWKDng8zbCuxoRg', gid: '544867416', selectedColumns: ['Employee Name','Compensatory Off Date','Extra Work Done Date', 'Reason'] }
@@ -598,7 +589,7 @@ const employeesData = [
       }
     ],
     sheets: [
-     { name: 'Delegation Sheet Team', docId: '1680NhH8rKFTKeY3HSZGV_izgEi4QieHiirbcbRi7hTA', gid: '1184708924', selectedColumns: ['Name', 'Task', 'First Date', 'Revision 1','Revision 2', 'Total Revision','Status','Actual Completion Date'] },
+      { name: 'Delegation Sheet Team', docId: '1680NhH8rKFTKeY3HSZGV_izgEi4QieHiirbcbRi7hTA', gid: '1184708924', selectedColumns: ['Name', 'Task', 'First Date', 'Revision 1','Revision 2', 'Total Revision','Status','Actual Completion Date'] },
       { name: 'Checklist', docId: '1m_P5_eP9FvD9eaYvanmLlV833cscTvk2xJk_c39cbZw', gid: '2092959791', selectedColumns: ['Task', 'Doer', 'Planned', 'Actual', 'Status'] },
       { name: 'Daily Report', formUrl:'https://docs.google.com/forms/d/e/1FAIpQLScRyy4LtikZcJkmYYeaypXJJkR_pbR1YSz0Iso0N6f-L_hfDw/viewform', docId: '1mrjfYpGMSMY-Em7Y4O4m9JZgfED0gdvbdPBD9qscgcM', gid: '827729352', selectedColumns: ['Date','Name', 'In-Time', 'Out-time','Work Done Yesterday','Work Planned for Today'] },
       { name: 'Site Expenses', formUrl:'https://forms.gle/9uuXgx6oF3okLmxb7', docId: '13Vo3YIrbPT06a4ClN-BS-eO1DOCSNzo5dnn-XfO0Tds', gid: '494863087', selectedColumns: ['Date','Name', 'Project Name','Others', 'Paid to', 'Amount', 'Reason','Tax Invoice','URD Purchase'] },
@@ -733,7 +724,6 @@ document.addEventListener('DOMContentLoaded', () => {
   if (empContainer) {
     renderEmployeeDirectory(displayData);
     setupEmployeeSearch();
-  
   }
 
   setupTableSearch();
@@ -930,6 +920,8 @@ function openEmployeeProfile(emp) {
       dashContainer.style.display = 'none';
     }
   }
+initTeamScheduleSection(emp);
+
 
   // ==================== PROJECTS SECTION ====================
   const projectsGrid = document.getElementById('employee-projects-grid');
@@ -1032,7 +1024,6 @@ function openEmployeeProfile(emp) {
   if (profView) profView.classList.add('active');
 }
 
-// ==================== DELEGATION PENDING NOTIFICATION ENGINE ====================
 function checkAndDisplayPendingDelegation(emp) {
   const container = document.getElementById('delegation-alert-container');
   if (!container) return;
@@ -1132,7 +1123,7 @@ window.handlePendingDelegationResponse = function(response) {
     }
   });
 
-    // ==================== DELEGATION PIE COUNTS ====================
+  // ==================== DELEGATION PIE COUNTS ====================
   let pendingCount = 0;
   let completedCount = 0;
 
@@ -1158,7 +1149,7 @@ window.handlePendingDelegationResponse = function(response) {
       <li>
         <strong>${escapeHtml(item.task)}</strong> 
         ${item.date ? `<span class="delegation-date-tag">(${escapeHtml(item.date)})</span>` : ''} 
-        - <span class="delegation-status-tag">${escapeHtml(item.status)}</span>
+- <span class="delegation-status-tag">${escapeHtml(item.status)}</span>
       </li>
     `).join('');
 
@@ -1283,9 +1274,27 @@ window.handleGvizResponse = function(response) {
     });
   }
 
+  const sheetNameLower = currentActiveSheet ? currentActiveSheet.name.toLowerCase() : '';
+  const isLeaveSheet = sheetNameLower.includes('leave application');
+  const balanceLeaveBox = document.getElementById('stat-balance-leave');
+
   if (filteredRows.length === 0) {
-    if (toolbar) toolbar.style.display = 'none';
     renderExpenseFilterControls(false);
+
+    if (isLeaveSheet) {
+      if (toolbar) toolbar.style.display = 'flex';
+      const countValElem = document.getElementById('count-val');
+      const totalAmountBox = document.getElementById('stat-total-amount');
+      const totalCountBox = countValElem ? countValElem.parentElement : null;
+      if (totalCountBox) totalCountBox.style.display = '';
+      if (countValElem) countValElem.innerText = '0';
+      if (totalAmountBox) totalAmountBox.style.display = 'none';
+      fetchBalanceLeave(activeEmployee ? activeEmployee.name : '');
+    } else {
+      if (toolbar) toolbar.style.display = 'none';
+      if (balanceLeaveBox) balanceLeaveBox.style.display = 'none';
+    }
+
     container.innerHTML = `
       <div style="text-align:center; padding: 35px; color:#64748b;">
         <i class="fa-solid fa-folder-open" style="font-size: 2.5rem; margin-bottom: 12px; color: #cbd5e1;"></i>
@@ -1295,7 +1304,6 @@ window.handleGvizResponse = function(response) {
   }
 
   // ==================== UNIVERSAL DATE DESCENDING SORT ====================
-  // Sarv sheets madhil Date / Timestamp / First Date / Leave Date column shodhne
   const datePriorityHeaders = [
     'date',
     'timestamp',
@@ -1312,7 +1320,6 @@ window.handleGvizResponse = function(response) {
     if (dateColIdx !== -1) break;
   }
 
-  // Jar exact match nahi sapadla tar kontahi column jyachya navat 'date' ahe to ghene
   if (dateColIdx === -1) {
     dateColIdx = allHeaders.findIndex(h => h.toLowerCase().includes('date'));
   }
@@ -1323,7 +1330,7 @@ window.handleGvizResponse = function(response) {
       const dateB = parseGvizDate(b.c ? b.c[dateColIdx] : null);
       const timeA = dateA && !isNaN(dateA.getTime()) ? dateA.getTime() : 0;
       const timeB = dateB && !isNaN(dateB.getTime()) ? dateB.getTime() : 0;
-      return timeB - timeA; // Latest date first (Descending)
+      return timeB - timeA;
     });
   }
 
@@ -1334,7 +1341,6 @@ window.handleGvizResponse = function(response) {
   const totalAmountBox = document.getElementById('stat-total-amount');
   const totalCountBox = countValElem ? countValElem.parentElement : null;
 
-  const sheetNameLower = currentActiveSheet ? currentActiveSheet.name.toLowerCase() : '';
   const isSiteOrOfficeExpense = sheetNameLower.includes('site expenses') || sheetNameLower.includes('office expenses');
 
   if (isSiteOrOfficeExpense) {
@@ -1364,6 +1370,12 @@ window.handleGvizResponse = function(response) {
     } else if (totalAmountBox) {
       totalAmountBox.style.display = 'none';
     }
+  }
+
+  if (isLeaveSheet) {
+    fetchBalanceLeave(activeEmployee ? activeEmployee.name : '');
+  } else if (balanceLeaveBox) {
+    balanceLeaveBox.style.display = 'none';
   }
 
   const selectedColsConfig = currentActiveSheet?.selectedColumns || [];
@@ -1400,12 +1412,14 @@ function loadSheetDataJSONP(sheet) {
   const container = document.getElementById('modal-table-container');
   const toolbar = document.getElementById('modal-toolbar');
   const tableSearchInput = document.getElementById('table-search-input');
+  const balanceLeaveBox = document.getElementById('stat-balance-leave');
 
   if (title) title.innerText = sheet.name;
   if (subtitle) subtitle.innerText = `Filtered for: ${activeEmployee ? activeEmployee.name : ''}`;
   if (loader) loader.style.display = 'block';
   if (container) container.innerHTML = '';
   if (toolbar) toolbar.style.display = 'none';
+  if (balanceLeaveBox) balanceLeaveBox.style.display = 'none';
   if (tableSearchInput) tableSearchInput.value = '';
   renderExpenseFilterControls(false);
   
@@ -1449,7 +1463,6 @@ function renderModalTable(headers, rows, indices, container) {
 
       let val = cell && cell.f ? cell.f : (cell && cell.v !== null && cell.v !== undefined ? cell.v : '');
 
-      // Date / Timestamp columns nehmi DD/MM/YYYY format madhe convert karne
       const isDateColumn =
         headerName.includes('date') ||
         headerName.includes('timestamp') ||
@@ -1568,7 +1581,6 @@ function applyAllModalFilters() {
   const startDateVal = startInput && startInput.value ? new Date(startInput.value + 'T00:00:00') : null;
   const endDateVal = endInput && endInput.value ? new Date(endInput.value + 'T23:59:59') : null;
 
-  // Konta hi filter active ahe ka te check karne
   const isFilterActive = Boolean(textFilter || startDateVal || endDateVal);
 
   const headers = Array.from(table.querySelectorAll('thead th')).map(th => th.textContent.toLowerCase().trim());
@@ -1587,9 +1599,9 @@ function applyAllModalFilters() {
     if ((startDateVal || endDateVal) && dateIdx !== -1) {
       const dateText = row.children[dateIdx]?.textContent.trim() || '';
       const parts = dateText.split('/');
-const rowDate = parts.length === 3
-  ? new Date(parseInt(parts[2], 10), parseInt(parts[1], 10) - 1, parseInt(parts[0], 10))
-  : parseGvizDate({ v: dateText, f: dateText });
+      const rowDate = parts.length === 3
+        ? new Date(parseInt(parts[2], 10), parseInt(parts[1], 10) - 1, parseInt(parts[0], 10))
+        : parseGvizDate({ v: dateText, f: dateText });
 
       if (rowDate && !isNaN(rowDate.getTime())) {
         if (startDateVal && rowDate < startDateVal) matchesDate = false;
@@ -1635,7 +1647,6 @@ const rowDate = parts.length === 3
         }
       }
     } else {
-      // Filter reset/empty aslyas parat hide karne
       if (totalCountBox) totalCountBox.style.display = 'none';
       if (totalAmountBox) totalAmountBox.style.display = 'none';
     }
@@ -1720,6 +1731,10 @@ function setupModalEvents() {
     if (scriptTag) scriptTag.remove();
     const misScript = document.getElementById('mis-jsonp-script');
     if (misScript) misScript.remove();
+    const leaveScript = document.getElementById('leave-balance-jsonp-script');
+    if (leaveScript) leaveScript.remove();
+    const balanceLeaveBox = document.getElementById('stat-balance-leave');
+    if (balanceLeaveBox) balanceLeaveBox.style.display = 'none';
     const container = document.getElementById('modal-table-container');
     if (container) container.innerHTML = '';
     renderExpenseFilterControls(false);
@@ -1869,7 +1884,6 @@ function escapeHtml(str) {
 function parseGvizDate(cell) {
   if (!cell) return null;
 
-  // 1. Google Sheets raw Date(YYYY, M, D) object (sarvat achuk)
   if (typeof cell.v === 'string' && cell.v.startsWith('Date(')) {
     const parts = cell.v.match(/\d+/g);
     if (parts && parts.length >= 3) {
@@ -1879,7 +1893,6 @@ function parseGvizDate(cell) {
 
   if (cell.v instanceof Date) return cell.v;
 
-  // 2. String format (MM/DD/YYYY kinva DD/MM/YYYY)
   const valStr = String(cell.f || cell.v || '').trim().split(' ')[0];
   if (!valStr) return null;
 
@@ -1889,11 +1902,9 @@ function parseGvizDate(cell) {
     const p2 = parseInt(match[2], 10);
     const year = parseInt(match[3], 10);
 
-    // Jar pahila ank > 12 asel tar nakki DD/MM/YYYY aahe (e.g. 28/11/2026)
     if (p1 > 12) {
       return new Date(year, p2 - 1, p1);
     }
-    // Baki sarv cases madhe Google Form cha MM/DD/YYYY format ghene (e.g. 11/28/2026 -> 28 Nov)
     return new Date(year, p1 - 1, p2);
   }
 
@@ -1946,14 +1957,10 @@ const misSheetGidRegistry = {
   "sachin": "1816459295",
   "shubham": "1203477456",
   "saurav": "659497243",
-  
   "kiran chabukswar": "415811273",
   "kiran hole": "128838134",
-
   "akash raut": "446073013",
-
   "mahavir chabukswar": "569779458",
-
   "namrata raut": "541722736"
 };
 
@@ -2237,7 +2244,6 @@ window.handleMISGvizResponse = function(response) {
   container.innerHTML = html;
 };
 
-
 let delegationPieInstance = null;
 
 function renderDelegationPie(pending, completed) {
@@ -2279,4 +2285,319 @@ function renderDelegationPie(pending, completed) {
       }
     }
   });
+}
+
+
+// ==================== BALANCE LEAVE FETCH ENGINE ====================
+const LEAVE_BALANCE_SHEET_ID = '1IJgwe0R1D9PaNtL_caYfFEu-APFAqgBNb7xtjzt_Sdw';
+const LEAVE_BALANCE_GID = '1398867604';
+
+function fetchBalanceLeave(empName) {
+  const balanceBox = document.getElementById('stat-balance-leave');
+  const balanceValElem = document.getElementById('balance-leave-val');
+  if (!balanceBox || !balanceValElem || !empName) return;
+
+  balanceValElem.innerText = 'Loading...';
+  balanceBox.style.display = 'inline-block';
+
+  const oldScript = document.getElementById('leave-balance-jsonp-script');
+  if (oldScript) oldScript.remove();
+
+  const script = document.createElement('script');
+  script.id = 'leave-balance-jsonp-script';
+  // range=A3:AB100 dilyamule Row 3 pasun AB column paryant exact data yeto
+  script.src = `https://docs.google.com/spreadsheets/d/${LEAVE_BALANCE_SHEET_ID}/gviz/tq?gid=${LEAVE_BALANCE_GID}&range=A3:AB100&tqx=responseHandler:handleBalanceLeaveResponse`;
+
+  script.onerror = function () {
+    console.error('URL Failed:', script.src);
+    balanceValElem.innerText = 'N/A';
+  };
+
+  document.body.appendChild(script);
+}
+
+window.handleBalanceLeaveResponse = function (response) {
+  const scriptTag = document.getElementById('leave-balance-jsonp-script');
+  if (scriptTag) scriptTag.remove();
+
+  const balanceBox = document.getElementById('stat-balance-leave');
+  const balanceValElem = document.getElementById('balance-leave-val');
+  if (!balanceBox || !balanceValElem || !activeEmployee) return;
+
+  if (!response || response.status === 'error' || !response.table) {
+    console.error('GViz Error:', response?.errors);
+    balanceValElem.innerText = 'N/A';
+    return;
+  }
+
+  const cols = response.table.cols || [];
+  const rows = response.table.rows || [];
+  const fullName = activeEmployee.name.toLowerCase().trim();
+  const firstName = fullName.split(' ')[0];
+
+  // AB column = index 27 (A=0 ... Z=25, AA=26, AB=27)
+  let remColIdx = 27;
+
+  // Header row (Row 3) madhe 'Remaining' kuthlya index la ahe te pan verify karne
+  cols.forEach((c, idx) => {
+    const label = (c?.label || '').toLowerCase().trim();
+    if (label === 'remaining') remColIdx = idx;
+  });
+
+  if (rows.length > 0 && rows[0].c) {
+    rows[0].c.forEach((cell, idx) => {
+      const txt = String(cell?.v || cell?.f || '').toLowerCase().trim();
+      if (txt === 'remaining') remColIdx = idx;
+    });
+  }
+
+  let remainingLeave = null;
+
+  for (let i = 0; i < rows.length; i++) {
+    const cells = rows[i].c || [];
+    
+    // Row madhlya pahilya 5 columns madhe Employee Name shodhne
+    const nameMatched = cells.slice(0, 5).some(cell => {
+      const val = String(cell?.v || cell?.f || '').toLowerCase().trim();
+      return val && (val.includes(fullName) || val === firstName);
+    });
+
+    if (nameMatched) {
+      const remCell = cells[remColIdx];
+      if (remCell && ((remCell.v !== null && remCell.v !== undefined) || remCell.f)) {
+        remainingLeave = remCell.f !== undefined && remCell.f !== null ? remCell.f : remCell.v;
+      }
+      break;
+    }
+  }
+
+  balanceValElem.innerText = remainingLeave !== null && remainingLeave !== '' ? remainingLeave : '0';
+  balanceBox.style.display = 'inline-block';
+};
+
+
+
+// ==================== TEAM SCHEDULE ENGINE (PROJECT HEAD) ====================
+const TEAM_SCHEDULE_SHEET_ID = '1QJZKyBZJJBmH5UcbOkslSAO_rKcxixv2qEiB-E3UuEc';
+const TEAM_SCHEDULE_SOURCES = [
+  { label: 'Designer Schedule', gid: '0' },
+  { label: 'Project Team Schedule', gid: '334080983' }
+];
+
+let teamScheduleCache = [];
+let teamScheduleLoadedCount = 0;
+
+function initTeamScheduleSection(emp) {
+  const scheduleBlock = document.getElementById('team-schedule-block');
+  const selectElem = document.getElementById('team-schedule-select');
+  const contentDiv = document.getElementById('team-schedule-content');
+  const loaderDiv = document.getElementById('team-schedule-loader');
+
+  if (!scheduleBlock || !selectElem || !contentDiv) return;
+
+  // फक्त Project Head साठीच हा सेक्शन दाखवा
+  const isProjectHead = emp && emp.designation && emp.designation.toLowerCase().trim() === 'project head';
+  if (!isProjectHead) {
+    scheduleBlock.style.display = 'none';
+    return;
+  }
+
+  scheduleBlock.style.display = 'block';
+  contentDiv.innerHTML = '';
+
+  // Designer, Project Manager आणि Project Coordinator यांची नावे Dropdown मध्ये भरणे
+  const teamMembers = employeesData.filter(e => {
+    const d = (e.designation || '').toLowerCase();
+    return d.includes('project manager') || d.includes('project coordinator') || d.includes('designer');
+  });
+
+  selectElem.innerHTML = '<option value="">-- Select Team Member --</option>';
+  teamMembers.forEach(member => {
+    const opt = document.createElement('option');
+    opt.value = member.name;
+    opt.textContent = `${member.name} (${member.designation})`;
+    selectElem.appendChild(opt);
+  });
+
+  selectElem.onchange = function () {
+    renderSelectedMemberSchedule(this.value);
+  };
+
+  // दोन्ही शीट्समधून डेटा लोड करणे
+  teamScheduleCache = [];
+  teamScheduleLoadedCount = 0;
+  if (loaderDiv) loaderDiv.style.display = 'block';
+
+  TEAM_SCHEDULE_SOURCES.forEach((src, index) => {
+    const scriptId = `team-schedule-jsonp-${index}`;
+    const oldScript = document.getElementById(scriptId);
+    if (oldScript) oldScript.remove();
+
+    const callbackName = `handleTeamScheduleResponse_${index}`;
+    window[callbackName] = function (response) {
+      const sTag = document.getElementById(scriptId);
+      if (sTag) sTag.remove();
+
+      parseAndStoreTeamSchedule(response, src.label);
+      teamScheduleLoadedCount++;
+
+      if (teamScheduleLoadedCount >= TEAM_SCHEDULE_SOURCES.length) {
+        if (loaderDiv) loaderDiv.style.display = 'none';
+        if (selectElem.value) {
+          renderSelectedMemberSchedule(selectElem.value);
+        }
+      }
+    };
+
+    const script = document.createElement('script');
+    script.id = scriptId;
+    script.src = `https://docs.google.com/spreadsheets/d/${TEAM_SCHEDULE_SHEET_ID}/gviz/tq?gid=${src.gid}&headers=1&tqx=responseHandler:${callbackName}`;
+    script.onerror = function () {
+      teamScheduleLoadedCount++;
+      if (teamScheduleLoadedCount >= TEAM_SCHEDULE_SOURCES.length && loaderDiv) {
+        loaderDiv.style.display = 'none';
+      }
+    };
+    document.body.appendChild(script);
+  });
+}
+
+function parseAndStoreTeamSchedule(response, sourceLabel) {
+  if (!response || response.status === 'error' || !response.table) return;
+
+  const cols = (response.table.cols || []).map(c => (c ? (c.label || c.id || '').trim() : ''));
+  const rows = response.table.rows || [];
+
+  // फक्त 'Latest Date' कॉलम शोधणे
+  let dateIdx = cols.findIndex(c => c.toLowerCase().trim() === 'latest date');
+  if (dateIdx === -1) {
+    dateIdx = cols.findIndex(c => c.toLowerCase().includes('latest date'));
+  }
+
+  const nameIdx = cols.findIndex(c => {
+    const h = c.toLowerCase().trim();
+    return h === 'name' || h === 'employee name' || h === 'designer' || h === 'project co-ordinator' || h === 'project coordinator' || h.includes('member');
+  });
+  const yesterdayIdx = cols.findIndex(c => c.toLowerCase().includes('yesterday'));
+  const todayIdx = cols.findIndex(c => c.toLowerCase().includes('today') || c.toLowerCase().includes('planned'));
+  const projectIdx = cols.findIndex(c => c.toLowerCase().includes('project'));
+
+  rows.forEach(r => {
+    if (!r.c) return;
+
+    // नाव कोणत्या कॉलममध्ये आहे ते तपासणे
+    let empName = '';
+    if (nameIdx !== -1 && r.c[nameIdx]) {
+      empName = String(r.c[nameIdx].f || r.c[nameIdx].v || '').trim();
+    } else {
+      for (let i = 0; i < Math.min(3, r.c.length); i++) {
+        const cellText = String(r.c[i]?.f || r.c[i]?.v || '').trim();
+        if (employeesData.some(e => cellText.toLowerCase().includes(e.name.split(' ')[0].toLowerCase()))) {
+          empName = cellText;
+          break;
+        }
+      }
+    }
+
+    if (!empName) return;
+
+    // फक्त 'Latest Date' कॉलममधून तारीख घेणे
+    let rawDate = null;
+    let formattedDate = '-';
+    if (dateIdx !== -1 && r.c[dateIdx]) {
+      rawDate = parseGvizDate(r.c[dateIdx]);
+      formattedDate = rawDate && !isNaN(rawDate.getTime())
+        ? formatDateToDDMMYYYY(rawDate)
+        : String(r.c[dateIdx].f || r.c[dateIdx].v || '-').trim();
+    }
+
+    const yesterdayWork = yesterdayIdx !== -1 && r.c[yesterdayIdx]
+      ? String(r.c[yesterdayIdx].f || r.c[yesterdayIdx].v || '-').trim()
+      : '-';
+
+    const todayPlan = todayIdx !== -1 && r.c[todayIdx]
+      ? String(r.c[todayIdx].f || r.c[todayIdx].v || '-').trim()
+      : '-';
+
+    const projectName = projectIdx !== -1 && r.c[projectIdx]
+      ? String(r.c[projectIdx].f || r.c[projectIdx].v || '').trim()
+      : '';
+
+    teamScheduleCache.push({
+      source: sourceLabel,
+      empName,
+      dateObj: rawDate,
+      dateStr: formattedDate,
+      project: projectName,
+      yesterday: yesterdayWork,
+      today: todayPlan
+    });
+  });
+}
+
+function renderSelectedMemberSchedule(selectedName) {
+  const contentDiv = document.getElementById('team-schedule-content');
+  if (!contentDiv) return;
+
+  if (!selectedName) {
+    contentDiv.innerHTML = '';
+    return;
+  }
+
+  const fullName = selectedName.toLowerCase().trim();
+  const firstName = fullName.split(' ')[0];
+
+  const matched = teamScheduleCache.filter(item => {
+    const n = item.empName.toLowerCase().trim();
+    return n.includes(fullName) || n.includes(firstName);
+  });
+
+  if (matched.length === 0) {
+    contentDiv.innerHTML = `
+      <div style="padding: 18px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; color: #64748b; text-align: center;">
+        No schedule entries found for <strong>${escapeHtml(selectedName)}</strong>.
+      </div>`;
+    return;
+  }
+
+  // नवीनतम तारीख सर्वात वर (Descending Sort)
+  matched.sort((a, b) => {
+    const tA = a.dateObj && !isNaN(a.dateObj.getTime()) ? a.dateObj.getTime() : 0;
+    const tB = b.dateObj && !isNaN(b.dateObj.getTime()) ? b.dateObj.getTime() : 0;
+    return tB - tA;
+  });
+
+
+  const rec = matched[0];
+  const memberObj = employeesData.find(e => e.name.toLowerCase() === fullName);
+  const designationText = memberObj ? memberObj.designation : '';
+
+  contentDiv.innerHTML = `
+    <div class="table-responsive-wrapper" style="background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; overflow-x: auto;">
+      <table class="custom-data-table" style="width: 100%; border-collapse: collapse;">
+        <thead>
+          <tr>
+            <th style="white-space: nowrap; width: 120px;">Date</th>
+            <th style="white-space: nowrap; width: 180px;">Name</th>
+            <th style="min-width: 240px;">Yesterday Work Done</th>
+            <th style="min-width: 240px;">Today's Planned</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="background-color: #fffbeb;">
+            <td style="white-space: nowrap; vertical-align: top;">
+              <strong>${escapeHtml(rec.dateStr)}</strong><br>
+            </td>
+            <td style="vertical-align: top; color: #1e293b; font-weight: 600;">
+              ${escapeHtml(selectedName)}
+              ${designationText ? `<div style="font-size: 12px; color: #64748b; font-weight: 500; margin-top: 2px;">${escapeHtml(designationText)}</div>` : ''}
+              ${rec.project ? `<div style="font-size: 12px; color: #0284c7; margin-top: 3px;">${escapeHtml(rec.project)}</div>` : ''}
+            </td>
+            <td style="vertical-align: top; white-space: pre-line; line-height: 1.5;">${escapeHtml(rec.yesterday)}</td>
+            <td style="vertical-align: top; white-space: pre-line; line-height: 1.5;">${escapeHtml(rec.today)}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  `;
 }
