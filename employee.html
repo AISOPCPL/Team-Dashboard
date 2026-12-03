@@ -12,6 +12,8 @@
   <link rel="manifest" href="favicon/site.webmanifest" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+
+</head>
 </head>
 <body>
   <script>
@@ -20,7 +22,7 @@
     }
   </script>
 
-  <div class="app-container">
+<div class="app-container">
     <aside class="sidebar">
       <div>
         <div class="sidebar-header">
@@ -110,7 +112,28 @@
 
         </div>
 
-        <div id="profile-dashboard-container"></div>
+<div class="section-block" id="team-schedule-block" style="display: none; margin-top: 20px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 12px;">
+            <div>
+              <h2 style="margin: 0;">Team Schedule</h2>
+              <p class="section-subtitle" style="margin: 4px 0 0;">Select a team member to view their Yesterday's Work Done & Today's Planned schedule.</p>
+            </div>
+            <div style="min-width: 250px;">
+              <select id="team-schedule-select" style="width: 100%; padding: 9px 12px; border-radius: 8px; border: 1.5px solid #cbd5e1; font-size: 0.95rem; font-weight: 600; color: #1e293b; background-color: #fff; cursor: pointer;">
+                <option value="">-- Select Team Member --</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="team-schedule-loader" style="display: none; padding: 20px; text-align: center; color: #64748b; background: #f8fafc; border-radius: 8px; border: 1px solid #e2e8f0;">
+            <i class="fa-solid fa-spinner fa-spin"></i> Loading team schedule...
+          </div>
+
+          <div id="team-schedule-content"></div>
+        </div>
+      <div id="profile-dashboard-container"></div>
+
+
         <div class="section-block" id="project-list-block" style="display: none; margin-top: 20px;">
           <h2>Project Numbering List</h2>
           <div id="employee-projects-grid" class="sheets-grid"></div>
@@ -153,6 +176,11 @@
                 style="padding: 6px 12px; border-radius: 6px; border: 3px solid #fde68a; display: none; white-space: nowrap;">
             Total Amount: ₹ <strong id="amount-val" style="color: #d97706;">0</strong>
           </span>
+
+          <span id="stat-balance-leave"
+                style="padding: 6px 12px; border-radius: 6px; border: 3px solid #bbf7d0; background-color: #f0fdf4; display: none; white-space: nowrap;">
+            Balance Leave: <strong id="balance-leave-val" style="color: #15803d;">...</strong>
+          </span>
         </div>
       </div>
 
@@ -164,6 +192,38 @@
       </div>
     </div>
   </div>
+
+
+  <!-- <div id="petrol-modal" class="petrol-modal">
+  <div class="petrol-modal-box">
+    <div class="petrol-modal-head">
+      <h2>Petrol Allowance Entry</h2>
+      <button type="button" id="petrol-close-x">&times;</button>
+    </div>
+    <form id="petrol-form" autocomplete="off">
+      <label>Date
+        <input type="date" id="petrol-date" required>
+      </label>
+      <label>Name
+        <input type="text" id="petrol-name" readonly>
+      </label>
+      <label>Mention Others Employee Name
+        <input type="text" id="petrol-others" placeholder="Optional">
+      </label>
+      <label>From
+        <input type="text" id="petrol-from" placeholder="Address search kara" required>
+      </label>
+      <label>To
+        <input type="text" id="petrol-to" placeholder="Address search kara" required>
+      </label>
+      <p id="petrol-status"></p>
+      <div class="petrol-actions">
+        <button type="button" id="petrol-cancel">Cancel</button>
+        <button type="submit" id="petrol-save">Save</button>
+      </div>
+    </form>
+  </div>
+</div> -->
 
   <script src="script.js"></script>
     <script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
