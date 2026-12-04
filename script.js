@@ -1115,7 +1115,7 @@ window.handlePendingDelegationResponse = function(response) {
           } else if (rawDateCell.v) {
             const parsed = parseGvizDate(rawDateCell);
             if (parsed) {
-              formattedDate = parsed.toLocaleDateString('en-GB'); // DD/MM/YYYY
+              formattedDate = parsed.toLocaleDateString('en-GB');
             } else {
               formattedDate = String(rawDateCell.v);
             }
@@ -1131,7 +1131,7 @@ window.handlePendingDelegationResponse = function(response) {
     }
   });
 
-  // ==================== DELEGATION PIE COUNTS ====================
+
   let pendingCount = 0;
   let completedCount = 0;
 
@@ -1311,7 +1311,6 @@ window.handleGvizResponse = function(response) {
     return;
   }
 
-  // ==================== UNIVERSAL DATE DESCENDING SORT ====================
   const datePriorityHeaders = [
     'date',
     'timestamp',
@@ -1956,7 +1955,7 @@ if (yearElem) {
   yearElem.textContent = new Date().getFullYear();
 }
 
-// ==================== MIS SCORING REGISTRY & FUNCTIONS ====================
+
 const misSheetGidRegistry = {
   "anuradha": "1649999565",
   "harshada": "1800837815",
