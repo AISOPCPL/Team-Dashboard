@@ -8,6 +8,10 @@ const employeesData = [
     photo: 'https://lh3.googleusercontent.com/d/1J0fEgUfvhprW7toPDCCWNswE___LjMge',
     dashboards: [
       {
+        title: 'Enquiry Capture Dashboard',
+        url: 'https://script.google.com/a/macros/avaniyshinterior.com/s/AKfycbwdjUBRyVtBtVVtalnSrv59XpQ56YvzaLy0fNKLjeBc-znfcz_sl7zh0931iDdge5Bnlg/exec'
+      },
+      {
         title: 'Airtech Progress Dashboard',
         url: 'https://script.google.com/a/macros/avaniyshinterior.com/s/AKfycbxBqPiof-i02R7xg0VxjjLcl99fBL6MQZCfG0rUufBnBhAEYtJ2QIUKvrIkzFQwOIo/exec?page=pms'
       },
@@ -26,10 +30,6 @@ const employeesData = [
       {
         title: 'Checklist Dashboard',
         url: 'https://datastudio.google.com/reporting/b30bad2f-4552-4c9f-8d9d-b8afd5056244/page/gcG5F'
-      },
-      {
-        title: 'Enquiry Capture Dashboard',
-        url: 'https://script.google.com/a/macros/avaniyshinterior.com/s/AKfycbwdjUBRyVtBtVVtalnSrv59XpQ56YvzaLy0fNKLjeBc-znfcz_sl7zh0931iDdge5Bnlg/exec'
       }
     ],
     projects: [
@@ -108,6 +108,10 @@ const employeesData = [
     photo: 'https://lh3.googleusercontent.com/d/1-fJug9Xn7MBNGbl7M57Ap4YL_SFvzExN',
     dashboards: [
       {
+        title: 'Enquiry Capture Dashboard',
+        url: 'https://script.google.com/a/macros/avaniyshinterior.com/s/AKfycbwdjUBRyVtBtVVtalnSrv59XpQ56YvzaLy0fNKLjeBc-znfcz_sl7zh0931iDdge5Bnlg/exec'
+      },
+      {
         title: 'Airlife Gases Pvt. Ltd. Progress Dashboard',
         url: 'https://script.google.com/a/macros/avaniyshinterior.com/s/AKfycbxoo7jVxrxKUBRtqy05_b0T0EK676VBzEPpiK7ntxkTOO_LZdrN4gbEcIHECXni7wq_tg/exec'
       },
@@ -118,10 +122,6 @@ const employeesData = [
       {
         title: 'Designer Dashboard',
         url: 'https://script.google.com/a/macros/avaniyshinterior.com/s/AKfycbxh54vuyFmTtDvJwXY88cnHYDAaZptFX063acXGG-9LAT_r3_GUQu1oCZmeM4gMRpnNXA/exec'
-      },
-      {
-        title: 'Enquiry Capture Dashboard',
-        url: 'https://script.google.com/a/macros/avaniyshinterior.com/s/AKfycbwdjUBRyVtBtVVtalnSrv59XpQ56YvzaLy0fNKLjeBc-znfcz_sl7zh0931iDdge5Bnlg/exec'
       }
     ],
     projects: [
