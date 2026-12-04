@@ -2555,18 +2555,14 @@ function renderSelectedMemberSchedule(selectedName) {
   const fullName = selectedName.toLowerCase().trim();
   const firstName = fullName.split(' ')[0];
 
+  // आजची तारीख DD/MM/YYYY फॉरमॅटमध्ये मिळवणे
+  const todayObj = new Date();
+  const todayStr = formatDateToDDMMYYYY(todayObj);
+
   const matched = teamScheduleCache.filter(item => {
     const n = item.empName.toLowerCase().trim();
     return n.includes(fullName) || n.includes(firstName);
   });
-
-  if (matched.length === 0) {
-    contentDiv.innerHTML = `
-      <div style="padding: 18px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; color: #64748b; text-align: center;">
-        No schedule entries found for <strong>${escapeHtml(selectedName)}</strong>.
-      </div>`;
-    return;
-  }
 
   // नवीनतम तारीख सर्वात वर (Descending Sort)
   matched.sort((a, b) => {
@@ -2575,10 +2571,21 @@ function renderSelectedMemberSchedule(selectedName) {
     return tB - tA;
   });
 
+  const rec = matched.length > 0 ? matched[0] : null;
 
-  const rec = matched[0];
+  // रेकॉर्डमधील तारीख आजची आहे का ते तपासणे
+  const isTodayReport = rec && rec.dateStr === todayStr;
+
+  const displayDate = todayStr; // नेहमी आजची तारीख दाखवण्यासाठी
+  const displayYesterday = isTodayReport ? rec.yesterday : 'No report';
+  const displayToday = isTodayReport ? rec.today : 'No report';
+  const displayProject = isTodayReport && rec.project ? rec.project : '';
+
   const memberObj = employeesData.find(e => e.name.toLowerCase() === fullName);
   const designationText = memberObj ? memberObj.designation : '';
+
+  // जर आजचा रिपोर्ट नसेल तर टेक्स्ट लाल रंगात (Highlight) दिसेल
+  const noReportStyle = !isTodayReport ? 'color: #dc2626; font-weight: 600;' : '';
 
   contentDiv.innerHTML = `
     <div class="table-responsive-wrapper" style="background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; overflow-x: auto;">
@@ -2594,15 +2601,15 @@ function renderSelectedMemberSchedule(selectedName) {
         <tbody>
           <tr style="background-color: #fffbeb;">
             <td style="white-space: nowrap; vertical-align: top;">
-              <strong>${escapeHtml(rec.dateStr)}</strong><br>
+              <strong>${escapeHtml(displayDate)}</strong><br>
             </td>
             <td style="vertical-align: top; color: #1e293b; font-weight: 600;">
               ${escapeHtml(selectedName)}
               ${designationText ? `<div style="font-size: 12px; color: #64748b; font-weight: 500; margin-top: 2px;">${escapeHtml(designationText)}</div>` : ''}
-              ${rec.project ? `<div style="font-size: 12px; color: #0284c7; margin-top: 3px;">${escapeHtml(rec.project)}</div>` : ''}
+              ${displayProject ? `<div style="font-size: 12px; color: #0284c7; margin-top: 3px;">${escapeHtml(displayProject)}</div>` : ''}
             </td>
-            <td style="vertical-align: top; white-space: pre-line; line-height: 1.5;">${escapeHtml(rec.yesterday)}</td>
-            <td style="vertical-align: top; white-space: pre-line; line-height: 1.5;">${escapeHtml(rec.today)}</td>
+            <td style="vertical-align: top; white-space: pre-line; line-height: 1.5; ${noReportStyle}">${escapeHtml(displayYesterday)}</td>
+            <td style="vertical-align: top; white-space: pre-line; line-height: 1.5; ${noReportStyle}">${escapeHtml(displayToday)}</td>
           </tr>
         </tbody>
       </table>
