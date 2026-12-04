@@ -2296,7 +2296,6 @@ function renderDelegationPie(pending, completed) {
 }
 
 
-// ==================== BALANCE LEAVE FETCH ENGINE ====================
 const LEAVE_BALANCE_SHEET_ID = '1IJgwe0R1D9PaNtL_caYfFEu-APFAqgBNb7xtjzt_Sdw';
 const LEAVE_BALANCE_GID = '1398867604';
 
@@ -2313,7 +2312,7 @@ function fetchBalanceLeave(empName) {
 
   const script = document.createElement('script');
   script.id = 'leave-balance-jsonp-script';
-  // range=A3:AB100 dilyamule Row 3 pasun AB column paryant exact data yeto
+ 
   script.src = `https://docs.google.com/spreadsheets/d/${LEAVE_BALANCE_SHEET_ID}/gviz/tq?gid=${LEAVE_BALANCE_GID}&range=A3:AB100&tqx=responseHandler:handleBalanceLeaveResponse`;
 
   script.onerror = function () {
@@ -2343,10 +2342,8 @@ window.handleBalanceLeaveResponse = function (response) {
   const fullName = activeEmployee.name.toLowerCase().trim();
   const firstName = fullName.split(' ')[0];
 
-  // AB column = index 27 (A=0 ... Z=25, AA=26, AB=27)
   let remColIdx = 27;
 
-  // Header row (Row 3) madhe 'Remaining' kuthlya index la ahe te pan verify karne
   cols.forEach((c, idx) => {
     const label = (c?.label || '').toLowerCase().trim();
     if (label === 'remaining') remColIdx = idx;
@@ -2364,7 +2361,7 @@ window.handleBalanceLeaveResponse = function (response) {
   for (let i = 0; i < rows.length; i++) {
     const cells = rows[i].c || [];
     
-    // Row madhlya pahilya 5 columns madhe Employee Name shodhne
+
     const nameMatched = cells.slice(0, 5).some(cell => {
       const val = String(cell?.v || cell?.f || '').toLowerCase().trim();
       return val && (val.includes(fullName) || val === firstName);
@@ -2383,9 +2380,6 @@ window.handleBalanceLeaveResponse = function (response) {
   balanceBox.style.display = 'inline-block';
 };
 
-
-
-// ==================== TEAM SCHEDULE ENGINE (PROJECT HEAD) ====================
 const TEAM_SCHEDULE_SHEET_ID = '1QJZKyBZJJBmH5UcbOkslSAO_rKcxixv2qEiB-E3UuEc';
 const TEAM_SCHEDULE_SOURCES = [
   { label: 'Designer Schedule', gid: '0' },
@@ -2403,7 +2397,6 @@ function initTeamScheduleSection(emp) {
 
   if (!scheduleBlock || !selectElem || !contentDiv) return;
 
-  // फक्त Project Head साठीच हा सेक्शन दाखवा
   const isProjectHead = emp && emp.designation && emp.designation.toLowerCase().trim() === 'project head';
   if (!isProjectHead) {
     scheduleBlock.style.display = 'none';
@@ -2413,7 +2406,7 @@ function initTeamScheduleSection(emp) {
   scheduleBlock.style.display = 'block';
   contentDiv.innerHTML = '';
 
-  // Designer, Project Manager आणि Project Coordinator यांची नावे Dropdown मध्ये भरणे
+
   const teamMembers = employeesData.filter(e => {
     const d = (e.designation || '').toLowerCase();
     return d.includes('project manager') || d.includes('project coordinator') || d.includes('designer');
@@ -2431,7 +2424,7 @@ function initTeamScheduleSection(emp) {
     renderSelectedMemberSchedule(this.value);
   };
 
-  // दोन्ही शीट्समधून डेटा लोड करणे
+
   teamScheduleCache = [];
   teamScheduleLoadedCount = 0;
   if (loaderDiv) loaderDiv.style.display = 'block';
@@ -2476,7 +2469,7 @@ function parseAndStoreTeamSchedule(response, sourceLabel) {
   const cols = (response.table.cols || []).map(c => (c ? (c.label || c.id || '').trim() : ''));
   const rows = response.table.rows || [];
 
-  // फक्त 'Latest Date' कॉलम शोधणे
+
   let dateIdx = cols.findIndex(c => c.toLowerCase().trim() === 'latest date');
   if (dateIdx === -1) {
     dateIdx = cols.findIndex(c => c.toLowerCase().includes('latest date'));
@@ -2493,7 +2486,7 @@ function parseAndStoreTeamSchedule(response, sourceLabel) {
   rows.forEach(r => {
     if (!r.c) return;
 
-    // नाव कोणत्या कॉलममध्ये आहे ते तपासणे
+  
     let empName = '';
     if (nameIdx !== -1 && r.c[nameIdx]) {
       empName = String(r.c[nameIdx].f || r.c[nameIdx].v || '').trim();
@@ -2509,7 +2502,7 @@ function parseAndStoreTeamSchedule(response, sourceLabel) {
 
     if (!empName) return;
 
-    // फक्त 'Latest Date' कॉलममधून तारीख घेणे
+  
     let rawDate = null;
     let formattedDate = '-';
     if (dateIdx !== -1 && r.c[dateIdx]) {
@@ -2555,7 +2548,7 @@ function renderSelectedMemberSchedule(selectedName) {
   const fullName = selectedName.toLowerCase().trim();
   const firstName = fullName.split(' ')[0];
 
-  // आजची तारीख DD/MM/YYYY फॉरमॅटमध्ये मिळवणे
+
   const todayObj = new Date();
   const todayStr = formatDateToDDMMYYYY(todayObj);
 
@@ -2564,7 +2557,7 @@ function renderSelectedMemberSchedule(selectedName) {
     return n.includes(fullName) || n.includes(firstName);
   });
 
-  // नवीनतम तारीख सर्वात वर (Descending Sort)
+
   matched.sort((a, b) => {
     const tA = a.dateObj && !isNaN(a.dateObj.getTime()) ? a.dateObj.getTime() : 0;
     const tB = b.dateObj && !isNaN(b.dateObj.getTime()) ? b.dateObj.getTime() : 0;
@@ -2573,10 +2566,10 @@ function renderSelectedMemberSchedule(selectedName) {
 
   const rec = matched.length > 0 ? matched[0] : null;
 
-  // रेकॉर्डमधील तारीख आजची आहे का ते तपासणे
+
   const isTodayReport = rec && rec.dateStr === todayStr;
 
-  const displayDate = todayStr; // नेहमी आजची तारीख दाखवण्यासाठी
+  const displayDate = todayStr; 
   const displayYesterday = isTodayReport ? rec.yesterday : 'No report';
   const displayToday = isTodayReport ? rec.today : 'No report';
   const displayProject = isTodayReport && rec.project ? rec.project : '';
@@ -2584,7 +2577,7 @@ function renderSelectedMemberSchedule(selectedName) {
   const memberObj = employeesData.find(e => e.name.toLowerCase() === fullName);
   const designationText = memberObj ? memberObj.designation : '';
 
-  // जर आजचा रिपोर्ट नसेल तर टेक्स्ट लाल रंगात (Highlight) दिसेल
+
   const noReportStyle = !isTodayReport ? 'color: #dc2626; font-weight: 600;' : '';
 
   contentDiv.innerHTML = `
