@@ -1270,6 +1270,13 @@ window.handleGvizResponse = function(response) {
         const cell = r.c[empNameIdx];
         if (!cell || cell.v === null || cell.v === undefined) return false;
         const val = String(cell.v).toLowerCase().trim();
+        if (firstName === 'kiran') {
+          if (fullName === 'kiran hole') {
+            return val.includes('hole');
+          } else {
+            return val.includes('kiran') && !val.includes('hole');
+          }
+        }
         return val.includes(fullName) || val.includes(firstName);
       }
 
@@ -2360,12 +2367,21 @@ window.handleBalanceLeaveResponse = function (response) {
   for (let i = 0; i < rows.length; i++) {
     const cells = rows[i].c || [];
     
-
-    const nameMatched = cells.slice(0, 5).some(cell => {
+   const duplicateFirstNames = ['kiran'];
+   const nameMatched = cells.slice(0, 5).some(cell => {
       const val = String(cell?.v || cell?.f || '').toLowerCase().trim();
-      return val && (val.includes(fullName) || val === firstName);
-    });
+      if (!val) return false;
 
+      if (firstName === 'kiran') {
+        if (fullName === 'kiran hole') {
+          return val.includes('hole');
+        } else {
+          return val.includes('kiran') && !val.includes('hole');
+        }
+      }
+
+      return val.includes(fullName) || val === firstName;
+    });
     if (nameMatched) {
       const remCell = cells[remColIdx];
       if (remCell && ((remCell.v !== null && remCell.v !== undefined) || remCell.f)) {
