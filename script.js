@@ -2563,15 +2563,27 @@ function renderSelectedMemberSchedule(selectedName) {
   const fullName = selectedName.toLowerCase().trim();
   const firstName = fullName.split(' ')[0];
 
-
   const todayObj = new Date();
   const todayStr = formatDateToDDMMYYYY(todayObj);
 
+  const yesterdayObj = new Date(todayObj);
+  yesterdayObj.setDate(todayObj.getDate() - 1);
+  const yesterdayStr = formatDateToDDMMYYYY(yesterdayObj);
+
+  const saturdayObj = new Date(todayObj);
+  saturdayObj.setDate(todayObj.getDate() - 2);
+  const saturdayStr = formatDateToDDMMYYYY(saturdayObj);
+
+  const isMonday = todayObj.getDay() === 1;
+
   const matched = teamScheduleCache.filter(item => {
     const n = item.empName.toLowerCase().trim();
+    if (firstName === 'kiran') {
+      if (fullName === 'kiran hole') return n.includes('hole');
+      return n.includes('kiran') && !n.includes('hole');
+    }
     return n.includes(fullName) || n.includes(firstName);
   });
-
 
   matched.sort((a, b) => {
     const tA = a.dateObj && !isNaN(a.dateObj.getTime()) ? a.dateObj.getTime() : 0;
@@ -2579,28 +2591,56 @@ function renderSelectedMemberSchedule(selectedName) {
     return tB - tA;
   });
 
-  const rec = matched.length > 0 ? matched[0] : null;
+  let selectedRec = matched.find(r => r.dateStr === todayStr);
+  let targetDisplayDate = todayStr;
+  let dateBadge = '';
 
+  if (!selectedRec) {
+    if (isMonday) {
+      const sundayRec = matched.find(r => r.dateStr === yesterdayStr);
+      if (sundayRec) {
+        selectedRec = sundayRec;
+        targetDisplayDate = yesterdayStr;
+        dateBadge = '<span style="display:inline-block; margin-top:4px; font-size:11px; background:#dcfce7; color:#166534; padding:2px 6px; border-radius:4px;"></span>';
+      } else {
+        const saturdayRec = matched.find(r => r.dateStr === saturdayStr);
+        if (saturdayRec) {
+          selectedRec = saturdayRec;
+          targetDisplayDate = saturdayStr;
+          dateBadge = '<span style="display:inline-block; margin-top:4px; font-size:11px; background:#fef3c7; color:#92400e; padding:2px 6px; border-radius:4px;">Saturday Report (Sunday Skipped)</span>';
+        } else {
+          targetDisplayDate = saturdayStr;
+        }
+      }
+    } else {
+      const yesterdayRec = matched.find(r => r.dateStr === yesterdayStr);
+      if (yesterdayRec) {
+        selectedRec = yesterdayRec;
+        targetDisplayDate = yesterdayStr;
+      } else {
+        targetDisplayDate = yesterdayStr;
+      }
+    }
+  }
 
-  const isTodayReport = rec && rec.dateStr === todayStr;
+  const hasReport = Boolean(selectedRec);
 
-  const displayDate = todayStr; 
-  const displayYesterday = isTodayReport ? rec.yesterday : 'No report';
-  const displayToday = isTodayReport ? rec.today : 'No report';
-  const displayProject = isTodayReport && rec.project ? rec.project : '';
+  const displayDate = targetDisplayDate;
+  const displayYesterday = hasReport ? selectedRec.yesterday : 'No report';
+  const displayToday = hasReport ? selectedRec.today : 'No report';
+  const displayProject = hasReport && selectedRec.project ? selectedRec.project : '';
 
   const memberObj = employeesData.find(e => e.name.toLowerCase() === fullName);
   const designationText = memberObj ? memberObj.designation : '';
 
-
-  const noReportStyle = !isTodayReport ? 'color: #dc2626; font-weight: 600;' : '';
+  const noReportStyle = !hasReport ? 'color: #dc2626; font-weight: 600;' : '';
 
   contentDiv.innerHTML = `
     <div class="table-responsive-wrapper" style="background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; overflow-x: auto;">
       <table class="custom-data-table" style="width: 100%; border-collapse: collapse;">
         <thead>
           <tr>
-            <th style="white-space: nowrap; width: 120px;">Date</th>
+            <th style="white-space: nowrap; width: 140px;">Date</th>
             <th style="white-space: nowrap; width: 180px;">Name</th>
             <th style="min-width: 240px;">Yesterday Work Done</th>
             <th style="min-width: 240px;">Today's Planned</th>
@@ -2610,6 +2650,7 @@ function renderSelectedMemberSchedule(selectedName) {
           <tr style="background-color: #fffbeb;">
             <td style="white-space: nowrap; vertical-align: top;">
               <strong>${escapeHtml(displayDate)}</strong><br>
+              ${dateBadge}
             </td>
             <td style="vertical-align: top; color: #1e293b; font-weight: 600;">
               ${escapeHtml(selectedName)}
