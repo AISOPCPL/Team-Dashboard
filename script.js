@@ -455,7 +455,12 @@ const employeesData = [
       {
         title: 'Modulariti Checklist Dashboard',
         url: 'https://datastudio.google.com/reporting/70796c57-2040-4126-82bd-41cc0bca2ccd'
+      },
+      {
+        title: 'Vendor Registration Form',
+        url: 'https://script.google.com/macros/s/AKfycbxLkLzo8aOZZGNClQaXonRG-OdZ30L8AD4OGMakiXNmr618g4ULpqrsjVhqoncqnFyDFQ/exec'
       }
+      
     ],
     projects: [
       { 
