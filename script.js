@@ -1,4 +1,4 @@
-// ==================== EMPLOYEE DATABASE ====================
+
 const employeesData = [
   {
     id: 'akash-r',
@@ -7,10 +7,6 @@ const employeesData = [
     email: 'designhead.aisopcpl@gmail.com',
     photo: 'https://lh3.googleusercontent.com/d/1J0fEgUfvhprW7toPDCCWNswE___LjMge',
     dashboards: [
-      {
-        title: 'Enquiry Capture Dashboard',
-        url: 'https://script.google.com/a/macros/avaniyshinterior.com/s/AKfycbwdjUBRyVtBtVVtalnSrv59XpQ56YvzaLy0fNKLjeBc-znfcz_sl7zh0931iDdge5Bnlg/exec'
-      },
       {
         title: 'Airtech Progress Dashboard',
         url: 'https://script.google.com/a/macros/avaniyshinterior.com/s/AKfycbxBqPiof-i02R7xg0VxjjLcl99fBL6MQZCfG0rUufBnBhAEYtJ2QIUKvrIkzFQwOIo/exec?page=pms'
@@ -30,6 +26,10 @@ const employeesData = [
       {
         title: 'Checklist Dashboard',
         url: 'https://datastudio.google.com/reporting/b30bad2f-4552-4c9f-8d9d-b8afd5056244/page/gcG5F'
+      },
+      {
+        title: 'Enquiry Capture Dashboard',
+        url: 'https://script.google.com/a/macros/avaniyshinterior.com/s/AKfycbwdjUBRyVtBtVVtalnSrv59XpQ56YvzaLy0fNKLjeBc-znfcz_sl7zh0931iDdge5Bnlg/exec'
       }
     ],
     projects: [
@@ -108,10 +108,6 @@ const employeesData = [
     photo: 'https://lh3.googleusercontent.com/d/1-fJug9Xn7MBNGbl7M57Ap4YL_SFvzExN',
     dashboards: [
       {
-        title: 'Enquiry Capture Dashboard',
-        url: 'https://script.google.com/a/macros/avaniyshinterior.com/s/AKfycbwdjUBRyVtBtVVtalnSrv59XpQ56YvzaLy0fNKLjeBc-znfcz_sl7zh0931iDdge5Bnlg/exec'
-      },
-      {
         title: 'Airlife Gases Pvt. Ltd. Progress Dashboard',
         url: 'https://script.google.com/a/macros/avaniyshinterior.com/s/AKfycbxoo7jVxrxKUBRtqy05_b0T0EK676VBzEPpiK7ntxkTOO_LZdrN4gbEcIHECXni7wq_tg/exec'
       },
@@ -122,7 +118,12 @@ const employeesData = [
       {
         title: 'Designer Dashboard',
         url: 'https://script.google.com/a/macros/avaniyshinterior.com/s/AKfycbxh54vuyFmTtDvJwXY88cnHYDAaZptFX063acXGG-9LAT_r3_GUQu1oCZmeM4gMRpnNXA/exec'
+      },
+      {
+        title: 'Enquiry Capture Dashboard',
+        url: 'https://script.google.com/a/macros/avaniyshinterior.com/s/AKfycbwdjUBRyVtBtVVtalnSrv59XpQ56YvzaLy0fNKLjeBc-znfcz_sl7zh0931iDdge5Bnlg/exec'
       }
+
     ],
     projects: [
       { 
@@ -694,7 +695,6 @@ let activeEmployee = null;
 let currentActiveSheet = null;
 let currentDelegationSheet = null;
 
-// ==================== MAIN PAGE INITIALIZATION ====================
 document.addEventListener('DOMContentLoaded', () => {
   const isLoggedIn = sessionStorage.getItem('isLoggedIn');
   if (isLoggedIn !== 'true') {
@@ -855,7 +855,6 @@ function setupEmployeeSearch() {
 function openEmployeeProfile(emp) {
   activeEmployee = emp;
 
-  // ==================== DELEGATION PENDING NOTIFICATION CHECK ====================
   checkAndDisplayPendingDelegation(emp);
 
   const loggedInEmpId = sessionStorage.getItem('loggedInEmpId');
@@ -876,7 +875,6 @@ function openEmployeeProfile(emp) {
     imgElem.onerror = () => { imgElem.src = 'https://via.placeholder.com/120?text=User'; };
   }
 
-  // ==================== DASHBOARDS SECTION ====================
   const dashContainer = document.getElementById('profile-dashboard-container');
   if (dashContainer) {
     dashContainer.innerHTML = ''; 
@@ -931,7 +929,6 @@ function openEmployeeProfile(emp) {
 initTeamScheduleSection(emp);
 
 
-  // ==================== PROJECTS SECTION ====================
   const projectsGrid = document.getElementById('employee-projects-grid');
   const projectBlock = document.getElementById('project-list-block');
 
@@ -981,7 +978,6 @@ initTeamScheduleSection(emp);
     }
   }
 
-  // ==================== SHEETS SECTION ====================
   const sheetsGrid = document.getElementById('employee-sheets-grid');
   if (sheetsGrid) {
     sheetsGrid.innerHTML = '';
@@ -1115,7 +1111,7 @@ window.handlePendingDelegationResponse = function(response) {
           } else if (rawDateCell.v) {
             const parsed = parseGvizDate(rawDateCell);
             if (parsed) {
-              formattedDate = parsed.toLocaleDateString('en-GB');
+              formattedDate = parsed.toLocaleDateString('en-GB'); 
             } else {
               formattedDate = String(rawDateCell.v);
             }
@@ -1130,7 +1126,6 @@ window.handlePendingDelegationResponse = function(response) {
       }
     }
   });
-
 
   let pendingCount = 0;
   let completedCount = 0;
@@ -1562,9 +1557,14 @@ function renderExpenseFilterControls(show) {
         <i class="fa-solid fa-rotate-left"></i> Reset
       </button>
     </div>
-    <button type="button" id="btn-export-excel">
-      <i class="fa-solid fa-file-excel"></i> Export to Excel
-    </button>
+    <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+      <button type="button" id="btn-export-excel">
+        <i class="fa-solid fa-file-excel"></i> Export to Excel
+      </button>
+      <button type="button" id="btn-export-word" style="background-color: #2563eb; color: #ffffff; border: none; padding: 8px 14px; border-radius: 6px; cursor: pointer; font-weight: 600; display: inline-flex; align-items: center; gap: 6px;">
+        <i class="fa-solid fa-file-word"></i> Export to Word
+      </button>
+    </div>
   `;
 
   toolbar.appendChild(filterBar);
@@ -1581,6 +1581,7 @@ function renderExpenseFilterControls(show) {
   });
 
   document.getElementById('btn-export-excel').addEventListener('click', exportFilteredTableToExcel);
+  document.getElementById('btn-export-word').addEventListener('click', exportFilteredTableToWord);
 }
 
 function applyAllModalFilters() {
@@ -1962,7 +1963,6 @@ if (yearElem) {
   yearElem.textContent = new Date().getFullYear();
 }
 
-
 const misSheetGidRegistry = {
   "anuradha": "1649999565",
   "harshada": "1800837815",
@@ -2318,7 +2318,6 @@ function fetchBalanceLeave(empName) {
 
   const script = document.createElement('script');
   script.id = 'leave-balance-jsonp-script';
- 
   script.src = `https://docs.google.com/spreadsheets/d/${LEAVE_BALANCE_SHEET_ID}/gviz/tq?gid=${LEAVE_BALANCE_GID}&range=A3:AB100&tqx=responseHandler:handleBalanceLeaveResponse`;
 
   script.onerror = function () {
@@ -2395,6 +2394,8 @@ window.handleBalanceLeaveResponse = function (response) {
   balanceBox.style.display = 'inline-block';
 };
 
+
+
 const TEAM_SCHEDULE_SHEET_ID = '1QJZKyBZJJBmH5UcbOkslSAO_rKcxixv2qEiB-E3UuEc';
 const TEAM_SCHEDULE_SOURCES = [
   { label: 'Designer Schedule', gid: '0' },
@@ -2403,7 +2404,6 @@ const TEAM_SCHEDULE_SOURCES = [
 
 let teamScheduleCache = [];
 let teamScheduleLoadedCount = 0;
-
 function initTeamScheduleSection(emp) {
   const scheduleBlock = document.getElementById('team-schedule-block');
   const selectElem = document.getElementById('team-schedule-select');
@@ -2421,24 +2421,23 @@ function initTeamScheduleSection(emp) {
   scheduleBlock.style.display = 'block';
   contentDiv.innerHTML = '';
 
-
   const teamMembers = employeesData.filter(e => {
     const d = (e.designation || '').toLowerCase();
     return d.includes('project manager') || d.includes('project coordinator') || d.includes('designer');
   });
 
-  selectElem.innerHTML = '<option value="">-- Select Team Member --</option>';
+  selectElem.innerHTML = '<option value="">-- Select Team Member --</opation>';
   teamMembers.forEach(member => {
     const opt = document.createElement('option');
     opt.value = member.name;
     opt.textContent = `${member.name} (${member.designation})`;
     selectElem.appendChild(opt);
   });
+  
 
   selectElem.onchange = function () {
     renderSelectedMemberSchedule(this.value);
   };
-
 
   teamScheduleCache = [];
   teamScheduleLoadedCount = 0;
@@ -2484,7 +2483,6 @@ function parseAndStoreTeamSchedule(response, sourceLabel) {
   const cols = (response.table.cols || []).map(c => (c ? (c.label || c.id || '').trim() : ''));
   const rows = response.table.rows || [];
 
-
   let dateIdx = cols.findIndex(c => c.toLowerCase().trim() === 'latest date');
   if (dateIdx === -1) {
     dateIdx = cols.findIndex(c => c.toLowerCase().includes('latest date'));
@@ -2501,7 +2499,6 @@ function parseAndStoreTeamSchedule(response, sourceLabel) {
   rows.forEach(r => {
     if (!r.c) return;
 
-  
     let empName = '';
     if (nameIdx !== -1 && r.c[nameIdx]) {
       empName = String(r.c[nameIdx].f || r.c[nameIdx].v || '').trim();
@@ -2517,7 +2514,7 @@ function parseAndStoreTeamSchedule(response, sourceLabel) {
 
     if (!empName) return;
 
-  
+
     let rawDate = null;
     let formattedDate = '-';
     if (dateIdx !== -1 && r.c[dateIdx]) {
@@ -2585,6 +2582,7 @@ function renderSelectedMemberSchedule(selectedName) {
     return n.includes(fullName) || n.includes(firstName);
   });
 
+  // तारखेनुसार नवीनतम (Latest) वरती येईल असे Sort करणे
   matched.sort((a, b) => {
     const tA = a.dateObj && !isNaN(a.dateObj.getTime()) ? a.dateObj.getTime() : 0;
     const tB = b.dateObj && !isNaN(b.dateObj.getTime()) ? b.dateObj.getTime() : 0;
@@ -2601,7 +2599,6 @@ function renderSelectedMemberSchedule(selectedName) {
       if (sundayRec) {
         selectedRec = sundayRec;
         targetDisplayDate = yesterdayStr;
-        dateBadge = '<span style="display:inline-block; margin-top:4px; font-size:11px; background:#dcfce7; color:#166534; padding:2px 6px; border-radius:4px;"></span>';
       } else {
         const saturdayRec = matched.find(r => r.dateStr === saturdayStr);
         if (saturdayRec) {
@@ -2623,9 +2620,24 @@ function renderSelectedMemberSchedule(selectedName) {
     }
   }
 
+  // --- नवीन लॉजिक: निवडलेल्या तारखेच्या बरोबर आधीचा (Previous) रेकॉर्ड शोधणे ---
+  let prevRec = null;
+  if (selectedRec) {
+    // matched आधीच descending (नवीन ते जुने) sort केलेले आहे, त्यामुळे selectedRec च्या पुढचा इंडेक्स म्हणजे आधीचा दिवस
+    const selectedIndex = matched.indexOf(selectedRec);
+    if (selectedIndex !== -1 && selectedIndex + 1 < matched.length) {
+      prevRec = matched[selectedIndex + 1];
+    }
+  } else if (matched.length > 0) {
+    // जर आजचा रिपोर्ट नसेल, तर उपलब्ध असलेला सर्वात शेवटचा रिपोर्ट आधीचा म्हणून घेणे
+    prevRec = matched[0];
+  }
+
   const hasReport = Boolean(selectedRec);
 
   const displayDate = targetDisplayDate;
+  const displayPrevPlanned = prevRec ? prevRec.today : 'No previous plan';
+  const prevPlanDateLabel = prevRec ? `(${prevRec.dateStr})` : '';
   const displayYesterday = hasReport ? selectedRec.yesterday : 'No report';
   const displayToday = hasReport ? selectedRec.today : 'No report';
   const displayProject = hasReport && selectedRec.project ? selectedRec.project : '';
@@ -2634,29 +2646,28 @@ function renderSelectedMemberSchedule(selectedName) {
   const designationText = memberObj ? memberObj.designation : '';
 
   const noReportStyle = !hasReport ? 'color: #dc2626; font-weight: 600;' : '';
+  const noPrevStyle = !prevRec ? 'color: #94a3b8; font-style: italic;' : '';
 
   contentDiv.innerHTML = `
     <div class="table-responsive-wrapper" style="background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; overflow-x: auto;">
       <table class="custom-data-table" style="width: 100%; border-collapse: collapse;">
         <thead>
           <tr>
-            <th style="white-space: nowrap; width: 140px;">Date</th>
-            <th style="white-space: nowrap; width: 180px;">Name</th>
-            <th style="min-width: 240px;">Yesterday Work Done</th>
-            <th style="min-width: 240px;">Today's Planned</th>
+            <th style="white-space: nowrap; width: 170px;">Name</th>
+            <th style="min-width: 230px;">Previous Planned <span style="font-size: 11px; color: #64748b; font-weight: normal;">${escapeHtml(prevPlanDateLabel)}</span></th>
+            <th style="min-width: 230px;">Yesterday Work Done <span style="font-size: 11px; color: #64748b; font-weight: normal;">${escapeHtml(prevPlanDateLabel)}</span> </th>
+            <th style="min-width: 230px;">Today's Planned <span style="font-size: 11px; color: #64748b; font-weight: normal;">${escapeHtml(displayDate)}</span></th>
           </tr>
         </thead>
         <tbody>
           <tr style="background-color: #fffbeb;">
-            <td style="white-space: nowrap; vertical-align: top;">
-              <strong>${escapeHtml(displayDate)}</strong><br>
-              ${dateBadge}
-            </td>
+            
             <td style="vertical-align: top; color: #1e293b; font-weight: 600;">
               ${escapeHtml(selectedName)}
               ${designationText ? `<div style="font-size: 12px; color: #64748b; font-weight: 500; margin-top: 2px;">${escapeHtml(designationText)}</div>` : ''}
               ${displayProject ? `<div style="font-size: 12px; color: #0284c7; margin-top: 3px;">${escapeHtml(displayProject)}</div>` : ''}
             </td>
+            <td style="vertical-align: top; white-space: pre-line; line-height: 1.5; background-color: #fefce8; ${noPrevStyle}">${escapeHtml(displayPrevPlanned)}</td>
             <td style="vertical-align: top; white-space: pre-line; line-height: 1.5; ${noReportStyle}">${escapeHtml(displayYesterday)}</td>
             <td style="vertical-align: top; white-space: pre-line; line-height: 1.5; ${noReportStyle}">${escapeHtml(displayToday)}</td>
           </tr>
@@ -2664,4 +2675,328 @@ function renderSelectedMemberSchedule(selectedName) {
       </table>
     </div>
   `;
+}
+
+/**
+ * Extracts Google Drive File ID from common Drive URLs and converts it to a direct image URL.
+ */
+function getDirectImageUrl(url) {
+  if (!url) return null;
+  const driveIdMatch = url.match(/(?:\/d\/|[?&]id=)([a-zA-Z0-9_-]{25,})/);
+  if (driveIdMatch && driveIdMatch[1]) {
+    return `https://lh3.googleusercontent.com/d/${driveIdMatch[1]}=w400`;
+  }
+  if (/\.(jpeg|jpg|png|webp|gif)(\?.*)?$/i.test(url)) {
+    return url;
+  }
+  return null;
+}
+
+/**
+ * Loads an external image URL into a compressed Base64 DataURL for jsPDF.
+ */
+function fetchImageAsBase64(url) {
+  return new Promise((resolve) => {
+    const img = new Image();
+    img.crossOrigin = 'Anonymous';
+
+    img.onload = function () {
+      try {
+        const canvas = document.createElement('canvas');
+        const maxDim = 300; // Keep PDF file size lightweight
+        let width = img.width;
+        let height = img.height;
+
+        if (width > maxDim || height > maxDim) {
+          if (width > height) {
+            height = Math.round((height * maxDim) / width);
+            width = maxDim;
+          } else {
+            width = Math.round((width * maxDim) / height);
+            height = maxDim;
+          }
+        }
+
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, width, height);
+        resolve({
+          dataUrl: canvas.toDataURL('image/jpeg', 0.75),
+          width,
+          height
+        });
+      } catch (e) {
+        resolve(null);
+      }
+    };
+
+    img.onerror = function () {
+      resolve(null);
+    };
+
+    img.src = url;
+  });
+}
+
+/**
+ * Google Drive link madhun high-resolution (=w1600) image URL tayar karte.
+ */
+function getHighResDriveImageUrl(url) {
+  if (!url) return null;
+  const driveIdMatch = url.match(/(?:\/d\/|[?&]id=)([a-zA-Z0-9_-]{25,})/);
+  if (driveIdMatch && driveIdMatch[1]) {
+    return `https://lh3.googleusercontent.com/d/${driveIdMatch[1]}=w1600`;
+  }
+  if (/\.(jpeg|jpg|png|webp|gif)(\?.*)?$/i.test(url)) {
+    return url;
+  }
+  return null;
+}
+
+/**
+ * Image bina compression direct binary (ArrayBuffer) ani original dimensions sobat load karte.
+ */
+async function fetchHighResImageBuffer(url) {
+  try {
+    const response = await fetch(url);
+    if (!response.ok) return null;
+
+    const blob = await response.blob();
+    if (!blob.type.startsWith('image/')) return null;
+
+    const arrayBuffer = await blob.arrayBuffer();
+
+    // Image chi original width & height milavnyasathi
+    const dimensions = await new Promise((resolve) => {
+      const img = new Image();
+      const objUrl = URL.createObjectURL(blob);
+      img.onload = () => {
+        URL.revokeObjectURL(objUrl);
+        resolve({ width: img.width, height: img.height });
+      };
+      img.onerror = () => {
+        URL.revokeObjectURL(objUrl);
+        resolve({ width: 800, height: 1000 });
+      };
+      img.src = objUrl;
+    });
+
+    return {
+      buffer: arrayBuffer,
+      width: dimensions.width,
+      height: dimensions.height
+    };
+  } catch (err) {
+    console.warn('Image fetch failed:', url, err);
+    return null;
+  }
+}
+
+/**
+ * Fakt filtered rows madhil attachments Word (.docx) file madhe export karte (Eka row madhe 2 images).
+ */
+async function exportFilteredTableToWord() {
+  const table = document.getElementById('active-modal-table');
+  if (!table) return;
+
+  if (typeof window.docx === 'undefined') {
+    alert('Word library (docx) load zaleli nahi. Krupaya HTML madhe docx script add kara.');
+    return;
+  }
+
+  const visibleRows = Array.from(table.querySelectorAll('tbody tr')).filter(
+    row => row.style.display !== 'none'
+  );
+
+  if (visibleRows.length === 0) {
+    alert('Export karnyasathi ekahi filtered record nahi.');
+    return;
+  }
+
+  const wordBtn = document.getElementById('btn-export-word');
+  const originalBtnHtml = wordBtn ? wordBtn.innerHTML : '';
+  if (wordBtn) {
+    wordBtn.disabled = true;
+    wordBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Creating Word...';
+  }
+
+  try {
+    // 1. Fakt visible rows madhil attachment links collect kara
+    const allAttachmentLinks = [];
+    visibleRows.forEach((row) => {
+      const anchors = Array.from(row.querySelectorAll('a'));
+      anchors.forEach((a) => {
+        if (a.href) {
+          allAttachmentLinks.push(a.href);
+        }
+      });
+    });
+
+    if (allAttachmentLinks.length === 0) {
+      alert('Filter kelelya data madhe ekahi attachment sapadle nahi.');
+      return;
+    }
+
+    // 2. Saglya images high-res madhe fetch kara
+    const loadedAttachments = await Promise.all(
+      allAttachmentLinks.map(async (rawUrl) => {
+        const imgUrl = getHighResDriveImageUrl(rawUrl);
+        const imgData = imgUrl ? await fetchHighResImageBuffer(imgUrl) : null;
+        return {
+          url: rawUrl,
+          image: imgData
+        };
+      })
+    );
+
+    const {
+      Document,
+      Packer,
+      Paragraph,
+      Table,
+      TableRow,
+      TableCell,
+      ImageRun,
+      ExternalHyperlink,
+      TextRun,
+      WidthType,
+      AlignmentType,
+      BorderStyle
+    } = window.docx;
+
+    // 3. Eka row madhe 2 attachments sathi TableRows tayar kara
+    const tableRows = [];
+    const maxCellImgWidth = 245;  // A4 page madhe 2 columns sathi ideal width (pt/px)
+    const maxCellImgHeight = 340; // Page var 2 rows (4 images) basnyasathi ideal height
+
+    const cellBorders = {
+      top: { style: BorderStyle.SINGLE, size: 6, color: 'CBD5E1' },
+      bottom: { style: BorderStyle.SINGLE, size: 6, color: 'CBD5E1' },
+      left: { style: BorderStyle.SINGLE, size: 6, color: 'CBD5E1' },
+      right: { style: BorderStyle.SINGLE, size: 6, color: 'CBD5E1' }
+    };
+
+    for (let i = 0; i < loadedAttachments.length; i += 2) {
+      const pair = [loadedAttachments[i], loadedAttachments[i + 1] || null];
+
+      const cells = pair.map((att, pairIdx) => {
+        if (!att) {
+          // Jar odd number of attachments astil tar dusra cell rikama theva
+          return new TableCell({
+            width: { size: 50, type: WidthType.PERCENTAGE },
+            borders: cellBorders,
+            children: [new Paragraph('')]
+          });
+        }
+
+        if (att.image) {
+          // Aspect ratio maintain karun exact size calculate kara
+          const ratio = Math.min(
+            maxCellImgWidth / att.image.width,
+            maxCellImgHeight / att.image.height
+          );
+          const finalW = Math.round(att.image.width * ratio);
+          const finalH = Math.round(att.image.height * ratio);
+
+          return new TableCell({
+            width: { size: 50, type: WidthType.PERCENTAGE },
+            borders: cellBorders,
+            margins: { top: 100, bottom: 100, left: 100, right: 100 },
+            children: [
+              new Paragraph({
+                alignment: AlignmentType.CENTER,
+                children: [
+                  new ImageRun({
+                    data: att.image.buffer,
+                    transformation: {
+                      width: finalW,
+                      height: finalH
+                    }
+                  })
+                ]
+              })
+            ]
+          });
+        } else {
+          // Jar attachment PDF file asel tar clickable link dakhva
+          return new TableCell({
+            width: { size: 50, type: WidthType.PERCENTAGE },
+            borders: cellBorders,
+            margins: { top: 200, bottom: 200, left: 100, right: 100 },
+            children: [
+              new Paragraph({
+                alignment: AlignmentType.CENTER,
+                children: [
+                  new ExternalHyperlink({
+                    link: att.url,
+                    children: [
+                      new TextRun({
+                        text: `Attachment ${i + pairIdx + 1} (Open File)`,
+                        style: 'Hyperlink',
+                        color: '0284C7',
+                        underline: {}
+                      })
+                    ]
+                  })
+                ]
+              })
+            ]
+          });
+        }
+      });
+
+      tableRows.push(
+        new TableRow({
+          cantSplit: true, // Image madhyech page break hou naye mhanun
+          children: cells
+        })
+      );
+    }
+
+    // 4. Word Document tayar kara (Fakt attachments table, dusri kontihi text mahiti nahi)
+    const doc = new Document({
+      sections: [
+        {
+          properties: {
+            page: {
+              margin: {
+                top: 500,
+                bottom: 500,
+                left: 500,
+                right: 500
+              }
+            }
+          },
+          children: [
+            new Table({
+              width: { size: 100, type: WidthType.PERCENTAGE },
+              rows: tableRows
+            })
+          ]
+        }
+      ]
+    });
+
+    // 5. .docx file download kara
+    const blob = await Packer.toBlob(doc);
+    const empSlug = (activeEmployee?.name || 'Employee').replace(/\s+/g, '_');
+    const sheetSlug = (currentActiveSheet?.name || 'Attachments').replace(/\s+/g, '_');
+    const startVal = document.getElementById('filter-start-date')?.value || 'All';
+    const endVal = document.getElementById('filter-end-date')?.value || 'All';
+
+    const downloadUrl = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = downloadUrl;
+    a.download = `${empSlug}_${sheetSlug}_Attachments_${startVal}_to_${endVal}.docx`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(downloadUrl);
+  } finally {
+    if (wordBtn) {
+      wordBtn.disabled = false;
+      wordBtn.innerHTML = originalBtnHtml;
+    }
+  }
 }
