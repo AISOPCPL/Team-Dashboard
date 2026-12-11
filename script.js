@@ -1566,9 +1566,9 @@ function renderExpenseFilterControls(show) {
       <button type="button" id="btn-export-excel">
         <i class="fa-solid fa-file-excel"></i> Export to Excel
       </button>
-      <button type="button" id="btn-export-word" style="background-color: #2563eb; color: #ffffff; border: none; padding: 8px 14px; border-radius: 6px; cursor: pointer; font-weight: 600; display: inline-flex; align-items: center; gap: 6px;">
-        <i class="fa-solid fa-file-word"></i> Export to Word
-      </button>
+      // <button type="button" id="btn-export-word" style="background-color: #2563eb; color: #ffffff; border: none; padding: 8px 14px; border-radius: 6px; cursor: pointer; font-weight: 600; display: inline-flex; align-items: center; gap: 6px;">
+      //   <i class="fa-solid fa-file-word"></i> Export to Word
+      // </button>
     </div>
   `;
 
