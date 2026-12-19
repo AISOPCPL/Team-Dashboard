@@ -2016,7 +2016,7 @@ function renderEmployeeMISCard(empName) {
     <div class="sheet-card-title">
       <i class="fa-solid fa-chart-line" style="color: #ee941f;"></i>
       <div>
-        <h4>Weekly MIS Scoring</h4>
+        <h4>Weekly Performance Score</h4>
       </div>
     </div>
     <div class="sheet-card-actions">
