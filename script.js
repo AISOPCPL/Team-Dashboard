@@ -383,12 +383,22 @@ const employeesData = [
     designation: 'Vendor Coordinator',
     email: '',
     photo: '',
-    // dashboards: [
-    //   {
-    //     title: 'Checklist Dashboard',
-    //     url: 'https://datastudio.google.com/reporting/b30bad2f-4552-4c9f-8d9d-b8afd5056244/page/gcG5F'
-    //   }
-    // ],
+  projects: [
+      { 
+        name: 'Call Record', 
+        docId: '17lE2DyCPrS9i1AEDJA5tTSqyKoTXP-GG5AtVgrLjat8', 
+        gid: '772100051', 
+        selectedColumns: ['Date', 'Vendor Company Name', 'Vendor Category','Discussion Details','Next Action Required ?'] 
+      },
+      { 
+        name: 'Sample Collection', 
+        docId: '17lE2DyCPrS9i1AEDJA5tTSqyKoTXP-GG5AtVgrLjat8', 
+        gid: '274400778', 
+        selectedColumns: ['Date', 'Vendor Name', 'Project Name','Material Name','Upload'] 
+      }
+     
+      
+    ],
     sheets: [
       { name: 'Delegation Sheet Team', docId: '1680NhH8rKFTKeY3HSZGV_izgEi4QieHiirbcbRi7hTA', gid: '1184708924', selectedColumns: ['Name', 'Task', 'First Date', 'Revision 1','Revision 2', 'Total Revision','Status','Actual Completion Date'] },
       // { name: 'Checklist', docId: '1m_P5_eP9FvD9eaYvanmLlV833cscTvk2xJk_c39cbZw', gid: '2092959791', selectedColumns: ['Task', 'Doer', 'Planned', 'Actual', 'Status'] },
