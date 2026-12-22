@@ -378,6 +378,30 @@ const employeesData = [
     ]
   },
   {
+    id: 'prajesh-p',
+    name: 'Prajesh Patil',
+    designation: 'Vendor Coordinator',
+    email: '',
+    photo: '',
+    // dashboards: [
+    //   {
+    //     title: 'Checklist Dashboard',
+    //     url: 'https://datastudio.google.com/reporting/b30bad2f-4552-4c9f-8d9d-b8afd5056244/page/gcG5F'
+    //   }
+    // ],
+    sheets: [
+      { name: 'Delegation Sheet Team', docId: '1680NhH8rKFTKeY3HSZGV_izgEi4QieHiirbcbRi7hTA', gid: '1184708924', selectedColumns: ['Name', 'Task', 'First Date', 'Revision 1','Revision 2', 'Total Revision','Status','Actual Completion Date'] },
+      // { name: 'Checklist', docId: '1m_P5_eP9FvD9eaYvanmLlV833cscTvk2xJk_c39cbZw', gid: '2092959791', selectedColumns: ['Task', 'Doer', 'Planned', 'Actual', 'Status'] },
+      { name: 'Daily Report', formUrl:'https://script.google.com/a/macros/avaniyshinterior.com/s/AKfycbw6mNby7D5YnR-HKMM2TrBSMcg05JLJKQykfzKCzkyYafOdVZbKIBu_1kzhGtJNdrk2cA/exec', docId: '17lE2DyCPrS9i1AEDJA5tTSqyKoTXP-GG5AtVgrLjat8', gid: '0', selectedColumns: ['Date', 'In-Time','Out-Time', 'Call Count', 'In - Time ', 'Out- Time', 'Described Days Activities (Mentioned by Points) In Office','Next Day Work Plan'] },
+      { name: 'Site Expenses', formUrl:'https://forms.gle/9uuXgx6oF3okLmxb7', docId: '13Vo3YIrbPT06a4ClN-BS-eO1DOCSNzo5dnn-XfO0Tds', gid: '494863087', selectedColumns: ['Date','Name', 'Project Name','Others', 'Paid to', 'Amount', 'Reason','Tax Invoice','URD Purchase'] },
+      { name: 'Petrol Allowance', formUrl:'https://forms.gle/2EmAJQdZ7f2BwMLF9', docId: '1qbbbN4uU0x1UFC3rIzkO6lekrFw3A7XD1lx7zZYxSxE', gid: '1385008698', selectedColumns: ['Date', 'Name', 'From', 'To', 'Km','Others','Upload'] },
+      { name: 'Help Slip', formUrl:'https://forms.gle/naMThh9BWnzcAme38', docId: '16R8q7J5kc3GYXgZC1q6KS4nVJyMIaHqfleFnT3l7v_4', gid: '1930440204', selectedColumns: ['Timestamp', 'Employee Name', 'Department', 'Required From', 'Challenge / Question', 'Solution 1'] },
+      { name: 'Leave Application', formUrl:'https://docs.google.com/forms/d/e/1FAIpQLScVKjl4j1wPbzV4QFAK9TlP8xpOkrHYxej75WTdFzt-lkV4Dg/viewform', docId: '1mrjfYpGMSMY-Em7Y4O4m9JZgfED0gdvbdPBD9qscgcM', gid: '148992', selectedColumns: ['Employee Name', 'Leave Type', 'Reason/Purpose', 'Duration', 'Start Date of Leave','End Date of Leave'] },
+      { name: 'Extra Work Approval', formUrl:'https://docs.google.com/forms/d/e/1FAIpQLScYU-9h_f34xuHdSKpz5L3zTcu2VGWO9A5wqge_XL4KbW-3YA/viewform', docId: '1md6KnXHf-_70ndOwakmAD6ksWjd4xwglMJKBEMIzI8o', gid: '1681660272', selectedColumns: ['Employee Name','Extra Work Date', 'In Time', 'Out Time','Reason'] },
+      { name: 'Compensate Off', formUrl:'https://docs.google.com/forms/d/e/1FAIpQLScc8kN-AbggkeAGHPIPaxMv4i8g5O9fs_tNKN39_SOXQ92e4w/viewform', docId: '14HlbjtN6USi61CfUJVAHZvfKA3jODWKDng8zbCuxoRg', gid: '544867416', selectedColumns: ['Employee Name','Compensatory Off Date','Extra Work Done Date', 'Reason'] }
+    ]
+  },
+  {
     id: 'bhakti-b',
     name: 'Bhakti Bule',
     designation: 'Designer',
@@ -1978,7 +2002,8 @@ const misSheetGidRegistry = {
   "kiran hole": "128838134",
   "akash raut": "446073013",
   "mahavir chabukswar": "569779458",
-  "namrata raut": "541722736"
+  "namrata raut": "541722736",
+  "prajesh patil":"76378922"
 };
 
 const MIS_SPREADSHEET_ID = "1V9R9rJ848xIzODTdFZ4f_-OJpZMNbIqpYhX_9WNLJbM";
