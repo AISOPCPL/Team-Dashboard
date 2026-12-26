@@ -499,7 +499,20 @@ const employeesData = [
       {
         title: 'Modulariti Checklist Dashboard',
         url: 'https://datastudio.google.com/reporting/70796c57-2040-4126-82bd-41cc0bca2ccd'
+      },
+       {
+        title: 'Vendor Registration',
+        url: 'https://script.google.com/macros/s/AKfycbxLkLzo8aOZZGNClQaXonRG-OdZ30L8AD4OGMakiXNmr618g4ULpqrsjVhqoncqnFyDFQ/exec'
+      },
+       {
+        title: 'AISPL to Vendor',
+        url: 'https://script.google.com/macros/s/AKfycbx1r6teg7nD3KFgnaId9s_WPTE8hePdD6VRpoHe6a46h5CaCTzp-DS1zaGpaJDTtA0KHw/exec'
+      },
+       {
+        title: 'Modulariti to Vendor',
+        url: 'https://script.google.com/macros/s/AKfycbzCk4GI4sua7gwOv-SJonk0Q_xag4WI5etdR5Sn8xF1N4fGIOG2Lofn6sJudGagnS6x/exec'
       }
+      
     ],
     projects: [
       { 
