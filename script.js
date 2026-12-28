@@ -499,20 +499,7 @@ const employeesData = [
       {
         title: 'Modulariti Checklist Dashboard',
         url: 'https://datastudio.google.com/reporting/70796c57-2040-4126-82bd-41cc0bca2ccd'
-      },
-       {
-        title: 'Vendor Registration',
-        url: 'https://script.google.com/macros/s/AKfycbxLkLzo8aOZZGNClQaXonRG-OdZ30L8AD4OGMakiXNmr618g4ULpqrsjVhqoncqnFyDFQ/exec'
-      },
-       {
-        title: 'AISPL to Vendor',
-        url: 'https://script.google.com/macros/s/AKfycbx1r6teg7nD3KFgnaId9s_WPTE8hePdD6VRpoHe6a46h5CaCTzp-DS1zaGpaJDTtA0KHw/exec'
-      },
-       {
-        title: 'Modulariti to Vendor',
-        url: 'https://script.google.com/macros/s/AKfycbzCk4GI4sua7gwOv-SJonk0Q_xag4WI5etdR5Sn8xF1N4fGIOG2Lofn6sJudGagnS6x/exec'
       }
-      
     ],
     projects: [
       { 
@@ -597,13 +584,15 @@ const employeesData = [
         gid: '2092959791', 
         selectedColumns: ['Task', 'Doer', 'Planned', 'Actual', 'Status'] 
       },
+      {name: 'Vendor Registration',formUrl:'https://script.google.com/macros/s/AKfycbxLkLzo8aOZZGNClQaXonRG-OdZ30L8AD4OGMakiXNmr618g4ULpqrsjVhqoncqnFyDFQ/exec', docId: '1hQLm_nJoQKNE5O3zYJbqtW7wW-UOEHo26fozBWM1KYw', gid: '0', selectedColumns: ['Date','Vendor Code', 'Category', 'Business Name']},
+      {name: 'AISPL to Vendor PO',formUrl:'https://script.google.com/macros/s/AKfycbx1r6teg7nD3KFgnaId9s_WPTE8hePdD6VRpoHe6a46h5CaCTzp-DS1zaGpaJDTtA0KHw/exec', docId: '1hQLm_nJoQKNE5O3zYJbqtW7wW-UOEHo26fozBWM1KYw', gid: '0', selectedColumns: ['Date','Vendor Code', 'Category', 'Business Name']},
+      {name: 'MODULARITI to Vendor PO',formUrl:'https://script.google.com/macros/s/AKfycbzCk4GI4sua7gwOv-SJonk0Q_xag4WI5etdR5Sn8xF1N4fGIOG2Lofn6sJudGagnS6x/exec', docId: '1hQLm_nJoQKNE5O3zYJbqtW7wW-UOEHo26fozBWM1KYw', gid: '0', selectedColumns: ['Date','Vendor Code', 'Category', 'Business Name']},
       { name: 'Office Expenses', formUrl:'https://docs.google.com/forms/d/e/1FAIpQLSeFG1ZBY4mstlGPDpcNhUb9vi2WiJGBr3aG2cuTtYqPNXf4Nw/viewform?usp=header', docId: '1N2DF6vzSoJcIxwL2makablsGtDlMB-rxhcWT3_VLHBY', gid: '1016529559', selectedColumns: ['Date', 'Paid to', 'Amount', 'Reason', 'Categories','URD Purchase'] },
       { name: 'Leave Application', formUrl:'https://docs.google.com/forms/d/e/1FAIpQLScVKjl4j1wPbzV4QFAK9TlP8xpOkrHYxej75WTdFzt-lkV4Dg/viewform', docId: '1mrjfYpGMSMY-Em7Y4O4m9JZgfED0gdvbdPBD9qscgcM', gid: '148992', selectedColumns: ['Employee Name', 'Leave Type', 'Reason/Purpose', 'Duration', 'Start Date of Leave','End Date of Leave'] },
       { name: 'Extra Work Approval', formUrl:'https://docs.google.com/forms/d/e/1FAIpQLScYU-9h_f34xuHdSKpz5L3zTcu2VGWO9A5wqge_XL4KbW-3YA/viewform', docId: '1md6KnXHf-_70ndOwakmAD6ksWjd4xwglMJKBEMIzI8o', gid: '1681660272', selectedColumns: ['Employee Name','Extra Work Date', 'In Time', 'Out Time','Reason'] },
       { name: 'Compensate Off', formUrl:'https://docs.google.com/forms/d/e/1FAIpQLScc8kN-AbggkeAGHPIPaxMv4i8g5O9fs_tNKN39_SOXQ92e4w/viewform', docId: '14HlbjtN6USi61CfUJVAHZvfKA3jODWKDng8zbCuxoRg', gid: '544867416', selectedColumns: ['Employee Name','Compensatory Off Date','Extra Work Done Date', 'Reason'] }
     ]
-  },
-  {
+  },  {
     id: 'anuradha-s',
     name: 'Anuradha Bansode',
     designation: 'MIS Executive',
