@@ -11,8 +11,100 @@
   <link rel="apple-touch-icon" sizes="180x180" href="favicon/apple-touch-icon.png" />
   <link rel="manifest" href="favicon/site.webmanifest" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  
-   
+
+  <style>
+    .tc-modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      z-index: 9999;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+    }
+    .tc-modal-overlay.show {
+      display: flex;
+    }
+    .tc-modal-box {
+      background: #ffffff;
+      width: 100%;
+      max-width: 750px;
+      max-height: 85vh;
+      border-radius: 10px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .tc-modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 20px;
+      background: #e18c02;
+      color: #050000;
+    }
+    .tc-modal-header h3 {
+      margin: 0;
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+    .tc-close-btn {
+      background: none;
+      border: none;
+      color: #ffffff;
+      font-size: 26px;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .tc-modal-search {
+      padding: 12px 20px;
+      border-bottom: 1px solid #e5e7eb;
+      background: #f9fafb;
+    }
+    .tc-modal-search input {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      box-sizing: border-box;
+    }
+    .tc-modal-body {
+      padding: 16px 20px;
+      overflow-y: auto;
+      overflow-x: auto;
+    }
+    .tc-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    .tc-table th, .tc-table td {
+      padding: 10px 12px;
+      border: 1px solid #e5e7eb;
+      text-align: left;
+    }
+    .tc-table th {
+      background: #f3f4f6;
+      font-weight: 600;
+      color: #1f2937;
+      position: sticky;
+      top: 0;
+    }
+    .tc-table tr:nth-child(even) {
+      background: #f9fafb;
+    }
+    .tc-loader, .tc-error {
+      text-align: center;
+      padding: 30px 10px;
+      color: #4b5563;
+    }
+    .tc-error {
+      color: #dc2626;
+    }
+  </style>
 </head>
 <body>
   <script>
@@ -50,7 +142,7 @@
               </a>
             </li>
             <li>
-              <a href="https://aisopcpl.github.io/Product-Video-Library-AISOPCPL/"  target="_blank">
+              <a href="https://aisopcpl.github.io/Product-Video-Library-AISOPCPL/" target="_blank">
                 <i class="fa-solid fa-circle-play"></i>
                 <span>Product Video Library</span>
               </a>
@@ -60,7 +152,7 @@
       </div>
 
       <div class="sidebar-footer">
-                      <p style="font-size: 11px; margin-bottom: 6px; text-align: center;">© <span id="year"></span> Avaniysh Interior Solutions Pvt. Ltd. All Rights Reserved.</p>
+        <p style="font-size: 11px; margin-bottom: 6px; text-align: center;">© <span id="year"></span> Avaniysh Interior Solutions Pvt. Ltd. All Rights Reserved.</p>
 
         <button class="btn-logout" onclick="logout()">
           <i class="fa-solid fa-right-from-bracket"></i> <span>Sign Out</span>
@@ -94,60 +186,54 @@
               <h5 style="font-weight: 600; margin: 0 0 15px 0; color: #1f2937;">
                 GST No.: <span style="font-weight: normal; color: #4b5563;">27ABCCA4759N1Z5</span>
               </h5>
-
               <h5 style="font-weight: 600; margin: 0 0 15px 0; color: #1f2937;">
                 CIN No.: <span style="font-weight: normal; color: #4b5563;">U74102PN2025OPC239690</span>
               </h5>
 
-    
-
               <!-- Social Links inside Company Info -->
-<div style="margin-top: 15px; padding-top: 15px; border-top: 1px solid #e5e7eb; display: flex; gap: 15px; align-items: center; flex-wrap: wrap;">
-  <span style="font-weight: 600; font-size: 0.9rem; color: #1f2937;">Connect / Links:</span>
-  
-  <!-- Website Link -->
-  <a href="https://www.avaniyshinterior.com/" target="_blank" rel="noopener noreferrer" class="company-social-link website" title="Website">
-    <i class="fa-solid fa-globe"></i>
-  </a>
-  
-  <!-- Instagram Link -->
-  <a href="https://www.instagram.com/avaniyshinterior?igsh=bmRmMm9wbzVwaW41" target="_blank" rel="noopener noreferrer" class="company-social-link instagram" title="Instagram">
-    <i class="fa-brands fa-instagram"></i>
-  </a>
-  
-  <!-- Facebook Link -->
-  <a href="https://www.facebook.com/AvaniyshInteriorSolutions#" target="_blank" rel="noopener noreferrer" class="company-social-link facebook" title="Facebook">
-    <i class="fa-brands fa-facebook"></i>
-  </a>
-  
-  <!-- LinkedIn Link --> 
-  <a href="https://www.linkedin.com/company/team-ais/?originalSubdomain=in" target="_blank" rel="noopener noreferrer" class="company-social-link linkedin" title="LinkedIn">
-    <i class="fa-brands fa-linkedin"></i>
-  </a>
-</div>
-
-
+              <div style="margin-top: 15px; padding-top: 15px; border-top: 1px solid #e5e7eb; display: flex; gap: 15px; align-items: center; flex-wrap: wrap;">
+                <span style="font-weight: 600; font-size: 0.9rem; color: #1f2937;">Connect / Links:</span>
+                
+                <!-- Website Link -->
+                <a href="https://www.avaniyshinterior.com/" target="_blank" rel="noopener noreferrer" class="company-social-link" title="Website">
+                  <i class="fa-solid fa-globe"></i>
+                </a>
+                
+                <!-- Instagram Link -->
+                <a href="https://www.instagram.com/avaniyshinterior?igsh=bmRmMm9wbzVwaW41" target="_blank" rel="noopener noreferrer" class="company-social-link" title="Instagram">
+                  <i class="fa-brands fa-instagram"></i>
+                </a>
+                
+                <!-- Facebook Link -->
+                <a href="https://www.facebook.com/AvaniyshInteriorSolutions#" target="_blank" rel="noopener noreferrer" class="company-social-link" title="Facebook">
+                  <i class="fa-brands fa-facebook"></i>
+                </a>
+                
+                <!-- LinkedIn Link --> 
+                <a href="https://www.linkedin.com/company/team-ais/?originalSubdomain=in" target="_blank" rel="noopener noreferrer" class="company-social-link" title="LinkedIn">
+                  <i class="fa-brands fa-linkedin"></i>
+                </a>
+              </div>
             </div>
           </div>
         </header>
 
         <div class="doc-grid">
 
-           <a href="https://drive.google.com/file/d/1gFcC_GXEjBoaJeklFwIzCywrZEiB_Yum/view" target="_blank" rel="noopener noreferrer" class="doc-card">
+          <a href="https://docs.google.com/presentation/d/1ZS5vlhgJjstCCaFEgiuPhxFROPQwVC77loFAtbdGhBQ/present" target="_blank" rel="noopener noreferrer" class="doc-card">
             <div>
               <i class="fa-solid fa-file-powerpoint doc-icon"></i>
-              <div class="doc-title">Company Profile</div>
+              <div class="doc-title">AISPL PROFILE</div>
             </div>
             <div class="doc-action">
               <span>View Document</span> <i class="fa-solid fa-arrow-up-right-from-square"></i>
             </div>
           </a>
 
-
           <a href="https://drive.google.com/file/d/158QeEfge1VPEpNlGc3BtA4Ik0ZC6B6Nu/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="doc-card">
             <div>
               <i class="fa-solid fa-shield-halved doc-icon"></i>
-              <div class="doc-title">WC Policy</div>
+              <div class="doc-title">WC POLICY</div>
             </div>
             <div class="doc-action">
               <span>View Document</span> <i class="fa-solid fa-arrow-up-right-from-square"></i>
@@ -157,8 +243,7 @@
           <a href="https://drive.google.com/file/d/1rmBvsczH8tBYzwG9WFYTD4ZV5AH3yl8D/view?usp=sharing" target="_blank" class="doc-card">
             <div>
               <i class="fa-solid fa-file-lines doc-icon"></i>
-              <div class="doc-title">Safety Policy</div>
-             
+              <div class="doc-title">SAFETY POLICY</div>
             </div>
             <div class="doc-action">
               <span>View Document</span> <i class="fa-solid fa-arrow-up-right-from-square"></i>
@@ -168,18 +253,167 @@
           <a href="https://drive.google.com/file/d/1hYfBSkyPod8PMxzMrHJSAcHDyRH4TbnV/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="doc-card">
             <div>
               <i class="fa-solid fa-shield-halved doc-icon"></i>
-              <div class="doc-title">Safety Instruction</div>
+              <div class="doc-title">SAFETY INSTRUCTION</div>
             </div>
             <div class="doc-action">
               <span>View Document</span> <i class="fa-solid fa-arrow-up-right-from-square"></i>
             </div>
           </a>
+
+          <!-- Team Contact Details Card -->
+          <div class="doc-card" onclick="openTeamContactsModal()" style="cursor: pointer;">
+            <div>
+              <i class="fa-solid fa-address-book doc-icon"></i>
+              <div class="doc-title">TEAM CONTACT DETAILS</div>
+            </div>
+            <div class="doc-action">
+              <span>View Contacts</span> <i class="fa-solid fa-arrow-right"></i>
+            </div>
+          </div>
           
         </div>
       </section>
     </main>
   </div>
 
+  <!-- Team Contact Details Modal -->
+  <div id="contactsModal" class="tc-modal-overlay" onclick="closeOnOutsideClick(event)">
+    <div class="tc-modal-box">
+      <div class="tc-modal-header">
+        <h3><i class="fa-solid fa-address-book"></i> Team Contact Details</h3>
+        <button class="tc-close-btn" onclick="closeTeamContactsModal()">&times;</button>
+      </div>
+
+      <div class="tc-modal-search">
+        <input type="text" id="tcSearchInput" placeholder="Search by name or number..." onkeyup="filterContactsTable()">
+      </div>
+
+      <div class="tc-modal-body">
+        <div id="tcLoader" class="tc-loader">Data loading</div>
+        <div id="tcError" class="tc-error" style="display: none;"></div>
+        <table id="tcTable" class="tc-table" style="display: none;">
+          <thead id="tcTableHead"></thead>
+          <tbody id="tcTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
   <script src="script.js"></script>
+  <script>
+    const SHEET_ID = "10Plg-g7wHTPf-6AxSfefXf1y61xv6IH07MpS7veLq3w";
+    const GID = "0";
+
+    const COLUMNS_TO_SHOW = ["Name","Outlook","Personal Email", "Contact No."];
+    let isDataLoaded = false;
+
+    function openTeamContactsModal() {
+      document.getElementById("contactsModal").classList.add("show");
+      if (!isDataLoaded) {
+        fetchSheetDataJSONP();
+      }
+    }
+
+    function closeTeamContactsModal() {
+      document.getElementById("contactsModal").classList.remove("show");
+    }
+
+    function closeOnOutsideClick(event) {
+      if (event.target.id === "contactsModal") {
+        closeTeamContactsModal();
+      }
+    }
+
+     function fetchSheetDataJSONP() {
+      const loader = document.getElementById("tcLoader");
+      const errorBox = document.getElementById("tcError");
+
+      loader.style.display = "block";
+      errorBox.style.display = "none";
+
+   
+      window.handleSheetResponse = function (json) {
+        const table = document.getElementById("tcTable");
+        const thead = document.getElementById("tcTableHead");
+        const tbody = document.getElementById("tcTableBody");
+
+        try {
+          if (!json || json.status === "error" || !json.table) {
+            throw new Error("Data could not be retrieved from the sheet. Please check whether the sharing settings are set to Anyone with the link – Viewer.");
+          }
+
+          const cols = json.table.cols;
+          const rows = json.table.rows;
+
+          const headers = cols.map(c => (c && c.label ? c.label.trim() : ""));
+
+          const selectedIndexes = [];
+          const selectedHeaders = [];
+
+          COLUMNS_TO_SHOW.forEach(colName => {
+            const idx = headers.findIndex(h => h.toLowerCase() === colName.trim().toLowerCase());
+            if (idx !== -1) {
+              selectedIndexes.push(idx);
+              selectedHeaders.push(headers[idx]);
+            }
+          });
+
+          if (selectedIndexes.length === 0) {
+            throw new Error(
+              "COLUMNS_TO_SHOW match jhale nahit! Tumchya sheet madhe he columns aahet: [ " +
+              headers.filter(Boolean).join(" , ") +
+              " ]"
+            );
+          }
+
+          thead.innerHTML = "<tr>" + selectedHeaders.map(h => `<th>${h}</th>`).join("") + "</tr>";
+
+          tbody.innerHTML = "";
+          rows.forEach(row => {
+            if (!row || !row.c) return;
+            const tr = document.createElement("tr");
+            selectedIndexes.forEach(idx => {
+              const cell = row.c[idx];
+              const value = cell ? (cell.f !== undefined ? cell.f : cell.v) : "-";
+              const td = document.createElement("td");
+              td.textContent = value !== null && value !== undefined ? value : "-";
+              tr.appendChild(td);
+            });
+            tbody.appendChild(tr);
+          });
+
+          loader.style.display = "none";
+          table.style.display = "table";
+          isDataLoaded = true;
+        } catch (err) {
+          loader.style.display = "none";
+          errorBox.style.display = "block";
+          errorBox.textContent = "Error: " + err.message;
+        }
+      };
+
+     const oldScript = document.getElementById("google-sheet-jsonp");
+      if (oldScript) oldScript.remove();
+
+      const script = document.createElement("script");
+      script.id = "google-sheet-jsonp";
+      script.src = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=responseHandler:handleSheetResponse&gid=${GID}`;
+      script.onerror = function () {
+        loader.style.display = "none";
+        errorBox.style.display = "block";
+        errorBox.textContent = "Error: Google Sheet load jhali nahi. Internet connection ani sheet 'Anyone with the link - Viewer' aahe ka check kara.";
+      };
+      document.body.appendChild(script);
+    }
+
+    function filterContactsTable() {
+      const filter = document.getElementById("tcSearchInput").value.toLowerCase();
+      const trs = document.querySelectorAll("#tcTableBody tr");
+      trs.forEach(tr => {
+        const text = tr.textContent.toLowerCase();
+        tr.style.display = text.includes(filter) ? "" : "none";
+      });
+    }
+  </script>
 </body>
 </html>
