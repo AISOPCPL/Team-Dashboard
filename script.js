@@ -429,12 +429,6 @@ const employeesData = [
         selectedColumns: ['Sr.No.', 'PO No.','Vendor Name', 'Project Name','Remarks','Created By','Documents'] 
       },
       { 
-        name: 'Insurance Checklist', 
-        docId: '1g6ZEWY32KmJlRhoBoxdEolQP_SPjwDbLlWCvmy7vPuk', 
-        gid: '2092959791', 
-        selectedColumns: ['Name','Task', 'Doer', 'Planned', 'Actual', 'Status'] 
-      },
-      { 
         name: 'Modulariti Client PO', 
         docId: '1u8sqdtEeklS9AVx91oZVXMulcY73IGwQ4N6CHokeBFQ', 
         gid: '0', 
