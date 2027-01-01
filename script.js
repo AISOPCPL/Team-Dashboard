@@ -458,7 +458,7 @@ const employeesData = [
         gid: '1982685191', 
         selectedColumns: ['Sr.No.', 'Challan No.', 'Project Name','Documents'] 
       },
-       {name: 'Vendor Registration',formUrl:'https://script.google.com/macros/s/AKfycbxLkLzo8aOZZGNClQaXonRG-OdZ30L8AD4OGMakiXNmr618g4ULpqrsjVhqoncqnFyDFQ/exec', docId: '1hQLm_nJoQKNE5O3zYJbqtW7wW-UOEHo26fozBWM1KYw', gid: '0', selectedColumns: ['Date','Vendor Code', 'Category', 'Business Name']},
+        {name: 'Vendor Registration',formUrl:'https://script.google.com/macros/s/AKfycbxLkLzo8aOZZGNClQaXonRG-OdZ30L8AD4OGMakiXNmr618g4ULpqrsjVhqoncqnFyDFQ/exec', docId: '1hQLm_nJoQKNE5O3zYJbqtW7wW-UOEHo26fozBWM1KYw', gid: '1955944046', selectedColumns: ['Reg Date','Registration Code', 'Reg Type', 'Legal Business Name','Primary Contact Name','Primary Contact Phone','Primary Contact Email','Accounts Contact Name','Accounts Contact Phone']},
       {name: 'AISPL to Vendor PO',formUrl:'https://script.google.com/macros/s/AKfycbx1r6teg7nD3KFgnaId9s_WPTE8hePdD6VRpoHe6a46h5CaCTzp-DS1zaGpaJDTtA0KHw/exec', docId: '18dXjsCHfpErShyiJU_F1QBcnWO7whkh7qd_ttbE-sc4', gid: '284088950', selectedColumns: ['Saved At','PO No (Full)','Project Name', 'Vendor', 'Prepared By']},
       {name: 'MODULARITI to Vendor PO',formUrl:'https://script.google.com/macros/s/AKfycbzCk4GI4sua7gwOv-SJonk0Q_xag4WI5etdR5Sn8xF1N4fGIOG2Lofn6sJudGagnS6x/exec', docId: '11B2VDxQXZsxJpqOvTlozcxWVPNXF9ljltem2i34kKk8', gid: '627905042', selectedColumns: ['Saved At','PO No (Full)','Project Name','Client PO No', 'Vendor', 'Prepared By']},
     
