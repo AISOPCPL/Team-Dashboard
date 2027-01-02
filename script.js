@@ -2406,8 +2406,8 @@ function renderDelegationPie(pending, completed) {
 }
 
 
-const LEAVE_BALANCE_SHEET_ID = '1IJgwe0R1D9PaNtL_caYfFEu-APFAqgBNb7xtjzt_Sdw';
-const LEAVE_BALANCE_GID = '1398867604';
+const LEAVE_BALANCE_SHEET_ID = '1gzrE4D8V_nKbbN2THnu1Euadq88TD_SujA1RbgIGVqg';
+const LEAVE_BALANCE_GID = '1034473714';
 
 function fetchBalanceLeave(empName) {
   const balanceBox = document.getElementById('stat-balance-leave');
@@ -2422,7 +2422,8 @@ function fetchBalanceLeave(empName) {
 
   const script = document.createElement('script');
   script.id = 'leave-balance-jsonp-script';
-  script.src = `https://docs.google.com/spreadsheets/d/${LEAVE_BALANCE_SHEET_ID}/gviz/tq?gid=${LEAVE_BALANCE_GID}&range=A3:AB100&tqx=responseHandler:handleBalanceLeaveResponse`;
+  // A1 पासून BZ100 पर्यंत पूर्ण रेंज घेतली आहे जेणेकरून डिसेंबर (कॉलम BP) पर्यंतचा डेटा येईल
+  script.src = `https://docs.google.com/spreadsheets/d/${LEAVE_BALANCE_SHEET_ID}/gviz/tq?gid=${LEAVE_BALANCE_GID}&range=A1:BZ100&tqx=responseHandler:handleBalanceLeaveResponse`;
 
   script.onerror = function () {
     console.error('URL Failed:', script.src);
@@ -2451,17 +2452,34 @@ window.handleBalanceLeaveResponse = function (response) {
   const fullName = activeEmployee.name.toLowerCase().trim();
   const firstName = fullName.split(' ')[0];
 
-  let remColIdx = 27;
+  // Fallback: कॉलम A = TEAM (index 0), डिसेंबर Closing = कॉलम BP (index 67)
+  let teamColIdx = 0;
+  let remColIdx = 67;
+  let decStartIdx = -1;
 
+  // 1. GViz च्या col labels आणि Row 1 मधून 'DECEMBER' चा सुरुवातीचा कॉलम शोधणे
   cols.forEach((c, idx) => {
     const label = (c?.label || '').toLowerCase().trim();
-    if (label === 'remaining') remColIdx = idx;
+    if (label.includes('december')) decStartIdx = idx;
   });
 
-  if (rows.length > 0 && rows[0].c) {
+  if (decStartIdx === -1 && rows.length > 0 && rows[0].c) {
     rows[0].c.forEach((cell, idx) => {
       const txt = String(cell?.v || cell?.f || '').toLowerCase().trim();
-      if (txt === 'remaining') remColIdx = idx;
+      if (txt.includes('december')) decStartIdx = idx;
+    });
+  }
+
+  // 2. 'TEAM' कॉलम आणि डिसेंबरचा 'Closing' कॉलम शोधणे
+  const headerRows = rows.slice(0, 3);
+  for (const row of headerRows) {
+    if (!row.c) continue;
+    row.c.forEach((cell, idx) => {
+      const txt = String(cell?.v || cell?.f || '').toLowerCase().trim();
+      if (txt === 'team') teamColIdx = idx;
+      if (decStartIdx !== -1 && idx >= decStartIdx && idx < decStartIdx + 6 && txt === 'closing') {
+        remColIdx = idx;
+      }
     });
   }
 
@@ -2469,22 +2487,22 @@ window.handleBalanceLeaveResponse = function (response) {
 
   for (let i = 0; i < rows.length; i++) {
     const cells = rows[i].c || [];
-    
-   const duplicateFirstNames = ['kiran'];
-   const nameMatched = cells.slice(0, 5).some(cell => {
-      const val = String(cell?.v || cell?.f || '').toLowerCase().trim();
-      if (!val) return false;
+    const teamCell = cells[teamColIdx];
+    const val = String(teamCell?.v || teamCell?.f || '').toLowerCase().trim();
+    if (!val || val === 'team') continue;
 
-      if (firstName === 'kiran') {
-        if (fullName === 'kiran hole') {
-          return val.includes('hole');
-        } else {
-          return val.includes('kiran') && !val.includes('hole');
-        }
+    let nameMatched = false;
+
+    if (firstName === 'kiran') {
+      if (fullName === 'kiran hole') {
+        nameMatched = val.includes('hole');
+      } else {
+        nameMatched = val.includes('kiran') && !val.includes('hole');
       }
+    } else {
+      nameMatched = val.includes(fullName) || val === firstName;
+    }
 
-      return val.includes(fullName) || val === firstName;
-    });
     if (nameMatched) {
       const remCell = cells[remColIdx];
       if (remCell && ((remCell.v !== null && remCell.v !== undefined) || remCell.f)) {
